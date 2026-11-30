@@ -1,12 +1,22 @@
 ---
 category: CAREER
-title: INTERVIEW • 김상엽 교수님
-subtitle: 데이터사이언스전공의 새 바람, 김상엽 교수님을 만나다
+title: INTERVIEW  · 김상엽 교수님
+subtitle: 배움과 실무를 잇는 연결고리, 김상엽 교수님을 만나다
 urlKey: dsprofessor-kimsangyeop
 author: Seoyeon Jang
 date: 2026-11-25T19:04
 draft: true
+ogImage: /images/mx2s3rs3-760f5g9e.png
 ---
+**[교수님 인터뷰] 데이터사이언스전공 김상엽 교수님을 소개합니다!**
+
+- DAIA 랩 홈페이지 : [https://daia.ewha.ac.kr/#/](https://daia.ewha.ac.kr/#/)
+- 교수님 소개 페이지 : [https://daia.ewha.ac.kr/#/people/professor](https://daia.ewha.ac.kr/#/people/professor)
+- 이메일 : [yeop@ewha.ac.kr](mailto:yeop@ewha.ac.kr)
+- 연구실 위치 : 이화여대 진선미관 418호
+
+![](/images/mx2s3rs3-760f5g9e.png)
+
 > **1. 간단한 자기소개 부탁드립니다.**
 
 안녕하세요, 26년도 3월에 임용이 된 후로 이제 두 번째 학기를 맞고 있는 김상엽이라고 합니다. 저는 특정 도메인들에 적용이 가능한 인공지능뿐만 아니라 데이터 분석 기법, 그 외에도 해당 도메인이 필요로 하는 문제를 풀기 위한 가능한 수단들을 모두 함께 연구하는 사람이라고 볼 수 있습니다. 최근에는 그게 원체 AI 중심으로 가다 보니 AI를 집중적으로 좀 공부하고, 연구하고 있고 그중에서도 실제 경험상 지금은 멀티에이전트 시스템 쪽으로 어떤 특정 도메인 문제를 푸는 걸 하고 있어요. 그 도메인은 법률이 되기도 하고, 경영, 경제, 금융, 제조업 등 다양합니다.
