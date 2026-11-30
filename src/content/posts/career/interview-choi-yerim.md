@@ -11,6 +11,7 @@ visual: career
 **\[교수님 인터뷰\] 데이터사이언스전공 최예림 교수님을 소개합니다!**
 
 - **소속:** 이화여자대학교 데이터사이언스전공
+- **번호:** 02-3277-4010
 - **홈페이지:** [연구실 홈페이지](https://imlab.ewha.ac.kr)
 - **교수 소개:** [이화여자대학교 교수진 소개](https://www.ewha.ac.kr/ewha/academics/Al-Intelgence-prof.do?mode=view&pId=JY7sF5zGuSADFiAn2TyIhg%3D%3D&deptUniNo=234)
 
