@@ -1,7 +1,7 @@
 ---
 category: CAREER
 title: INTERVIEW · 최예림 교수님
-subtitle: 부딪히며 성장한 데이터 사이언티스트 최예림 교수님을 만나다
+subtitle: 부딪히며 성장한 데이터 사이언티스트, 최예림 교수님을 만나다
 urlKey: interview-choi-yerim
 author: Yujin Shin
 date: 2026-12-01T00:16
