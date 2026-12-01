@@ -4,7 +4,7 @@ title: INTERVIEW  · 김상엽 교수님
 subtitle: 배움과 실무를 잇는 연결고리, 김상엽 교수님을 만나다
 urlKey: dsprofessor-kimsangyeop
 author: Seoyeon Jang
-date: 2026-11-25T19:04
+date: 2026-12-04T07:04
 draft: true
 ogImage: /images/mx2s3rs3-760f5g9e.png
 homeImage: /images/mx2sd3z8-o2tsdyvv.png
