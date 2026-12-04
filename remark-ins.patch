@@ -1,0 +1,526 @@
+diff --git a/astro.config.mjs b/astro.config.mjs
+index dffaf03..60353b3 100644
+--- a/astro.config.mjs
++++ b/astro.config.mjs
+@@ -3,6 +3,7 @@
+ import { defineConfig } from "astro/config";
+ import { unified } from "@astrojs/markdown-remark";
+ import remarkMath from "remark-math";
++import remarkIns from "remark-ins";
+ import rehypeKatex from "rehype-katex";
+ 
+ export default defineConfig({
+@@ -15,7 +16,8 @@ export default defineConfig({
+ 
+   markdown: {
+     processor: unified({
+-      remarkPlugins: [remarkMath],
++      // remark-ins: ++text++ 구문을 <ins>text</ins> 로 변환 (강조/밑줄 표시용)
++      remarkPlugins: [remarkMath, remarkIns],
+       rehypePlugins: [rehypeKatex],
+     }),
+   },
+diff --git a/package-lock.json b/package-lock.json
+index 8ebb1be..2aa7106 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -12,6 +12,7 @@
+         "astro": "^7.2.4",
+         "katex": "^0.18.4",
+         "rehype-katex": "^7.0.1",
++        "remark-ins": "^1.2.7",
+         "remark-math": "^6.0.0"
+       },
+       "engines": {
+@@ -77,9 +78,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -96,9 +94,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -115,9 +110,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -134,9 +126,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -365,9 +354,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -381,9 +367,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -397,9 +380,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -413,9 +393,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1098,9 +1075,6 @@
+       "cpu": [
+         "arm"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1117,9 +1091,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1136,9 +1107,6 @@
+       "cpu": [
+         "ppc64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1155,9 +1123,6 @@
+       "cpu": [
+         "riscv64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1174,9 +1139,6 @@
+       "cpu": [
+         "s390x"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1193,9 +1155,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1212,9 +1171,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1231,9 +1187,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -1250,9 +1203,6 @@
+       "cpu": [
+         "arm"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1275,9 +1225,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1300,9 +1247,6 @@
+       "cpu": [
+         "ppc64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1325,9 +1269,6 @@
+       "cpu": [
+         "riscv64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1350,9 +1291,6 @@
+       "cpu": [
+         "s390x"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1375,9 +1313,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1400,9 +1335,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1425,9 +1357,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -1680,9 +1609,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1699,9 +1625,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1718,9 +1641,6 @@
+       "cpu": [
+         "ppc64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1737,9 +1657,6 @@
+       "cpu": [
+         "s390x"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1756,9 +1673,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -1775,9 +1689,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3291,9 +3202,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -3314,9 +3222,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -3337,9 +3242,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -3360,9 +3262,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -4776,6 +4675,24 @@
+         "url": "https://opencollective.com/unified"
+       }
+     },
++    "node_modules/remark-ins": {
++      "version": "1.2.7",
++      "resolved": "https://registry.npmjs.org/remark-ins/-/remark-ins-1.2.7.tgz",
++      "integrity": "sha512-HMeZVLzAXRVLwo0VGQvvHZ9QG/dZHKdrijHyYZFRuZpBRrKRBJde+rJXc4xQQ7bddDZcxcsfLsr8OV21cKemZA==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/mdast": "^4.0.4",
++        "unist-builder": "^4.0.0",
++        "unist-util-find-after": "^5.0.0",
++        "unist-util-find-all-after": "^5.0.0",
++        "unist-util-find-all-before": "^5.0.0",
++        "unist-util-find-between": "^1.2.5",
++        "unist-util-visit": "^5.2.0"
++      },
++      "peerDependencies": {
++        "unified": "^11"
++      }
++    },
+     "node_modules/remark-math": {
+       "version": "6.0.0",
+       "resolved": "https://registry.npmjs.org/remark-math/-/remark-math-6.0.0.tgz",
+@@ -5292,6 +5209,19 @@
+         "undici": "^8.0.0"
+       }
+     },
++    "node_modules/unist-builder": {
++      "version": "4.0.0",
++      "resolved": "https://registry.npmjs.org/unist-builder/-/unist-builder-4.0.0.tgz",
++      "integrity": "sha512-wmRFnH+BLpZnTKpc5L7O67Kac89s9HMrtELpnNaE6TAobq5DTZZs5YaTQfAZBA9bFPECx2uVAPO31c+GVug8mg==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
+     "node_modules/unist-util-find-after": {
+       "version": "5.0.0",
+       "resolved": "https://registry.npmjs.org/unist-util-find-after/-/unist-util-find-after-5.0.0.tgz",
+@@ -5306,6 +5236,44 @@
+         "url": "https://opencollective.com/unified"
+       }
+     },
++    "node_modules/unist-util-find-all-after": {
++      "version": "5.0.0",
++      "resolved": "https://registry.npmjs.org/unist-util-find-all-after/-/unist-util-find-all-after-5.0.0.tgz",
++      "integrity": "sha512-nGmOYvTSdGcI4RvrUNfe0mOsqqbbJOtqCQsppsY9KZjmv3nwM3YRgNBwFPdZ8Y+iv9Z/2PDjR9u6u+uK62XTTg==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0",
++        "unist-util-is": "^6.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/unist-util-find-all-before": {
++      "version": "5.0.0",
++      "resolved": "https://registry.npmjs.org/unist-util-find-all-before/-/unist-util-find-all-before-5.0.0.tgz",
++      "integrity": "sha512-zir6a7GsXfdn4YAWR4F3hLNKZjTjLBJurdyquysvmX38xbftS1+qwvEhutxxHLq0Pp1tW5V1TDiuj+qluuOnKw==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.0",
++        "unist-util-is": "^6.0.0"
++      },
++      "funding": {
++        "type": "opencollective",
++        "url": "https://opencollective.com/unified"
++      }
++    },
++    "node_modules/unist-util-find-between": {
++      "version": "1.2.5",
++      "resolved": "https://registry.npmjs.org/unist-util-find-between/-/unist-util-find-between-1.2.5.tgz",
++      "integrity": "sha512-VRQPHD2Ge9+Jcre4nQ6S9AmzIav1TAb25E5OsxF9b8pJvT617Vv+lhEvWuBX+snmJ9tuuTx8L4mGcOHWp008aQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@types/unist": "^3.0.3",
++        "unist-util-is": "^6.0.1"
++      }
++    },
+     "node_modules/unist-util-is": {
+       "version": "6.0.1",
+       "resolved": "https://registry.npmjs.org/unist-util-is/-/unist-util-is-6.0.1.tgz",
+@@ -5374,14 +5342,14 @@
+       }
+     },
+     "node_modules/unist-util-visit": {
+-      "version": "5.1.0",
+-      "resolved": "https://registry.npmjs.org/unist-util-visit/-/unist-util-visit-5.1.0.tgz",
+-      "integrity": "sha512-m+vIdyeCOpdr/QeQCu2EzxX/ohgS8KbnPDgFni4dQsfSCtpz8UqDyY5GjRru8PDKuYn7Fq19j1CQ+nJSsGKOzg==",
++      "version": "5.2.0",
++      "resolved": "https://registry.npmjs.org/unist-util-visit/-/unist-util-visit-5.2.0.tgz",
++      "integrity": "sha512-fpsYs/VVoZxfGY9/j3FQpZmN8wdLJaV1Pt38AaJNZu9uKIHcFU3halCdBveEq1HGKO1OEfJY65w1zvoFV1b3qQ==",
+       "license": "MIT",
+       "dependencies": {
+         "@types/unist": "^3.0.0",
+         "unist-util-is": "^6.0.0",
+-        "unist-util-visit-parents": "^6.0.0"
++        "unist-util-visit-parents": "^6.1.0"
+       },
+       "funding": {
+         "type": "opencollective",
+@@ -5402,9 +5370,9 @@
+       }
+     },
+     "node_modules/unist-util-visit-parents": {
+-      "version": "6.0.2",
+-      "resolved": "https://registry.npmjs.org/unist-util-visit-parents/-/unist-util-visit-parents-6.0.2.tgz",
+-      "integrity": "sha512-goh1s1TBrqSqukSc8wrjwWhL0hiJxgA8m4kFxGlQ+8FYQ3C/m11FcTs4YYem7V664AhHVvgoQLk890Ssdsr2IQ==",
++      "version": "6.1.0",
++      "resolved": "https://registry.npmjs.org/unist-util-visit-parents/-/unist-util-visit-parents-6.1.0.tgz",
++      "integrity": "sha512-vKXxz6O38sKDj1mtx/k2cWvkkFBuYGx6uGrlzBkVeWCRF/F8sdI0j3Wbkz/5rVNRRuVc8UrgRdbCxNhmYXgP3w==",
+       "license": "MIT",
+       "dependencies": {
+         "@types/unist": "^3.0.0",
+diff --git a/package.json b/package.json
+index b115788..656f47f 100644
+--- a/package.json
++++ b/package.json
+@@ -16,6 +16,7 @@
+     "astro": "^7.2.4",
+     "katex": "^0.18.4",
+     "rehype-katex": "^7.0.1",
++    "remark-ins": "^1.2.7",
+     "remark-math": "^6.0.0"
+   }
+ }
+diff --git a/src/styles/article.css b/src/styles/article.css
+index 1899bd5..66668bc 100644
+--- a/src/styles/article.css
++++ b/src/styles/article.css
+@@ -243,6 +243,13 @@
+   color: var(--muted);
+ }
+ 
++/* ++text++ → <ins>text</ins>. 핵심 문장 밑줄 강조용 */
++.article-content ins {
++  text-decoration: none;
++  border-bottom: 2px solid var(--green);
++  padding-bottom: 1px;
++}
++
+ .preview-banner {
+   position: sticky;
+   top: 0;

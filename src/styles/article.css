@@ -243,6 +243,13 @@
   color: var(--muted);
 }
 
+/* ++text++ → <ins>text</ins>. 핵심 문장 밑줄 강조용 */
+.article-content ins {
+  text-decoration: none;
+  border-bottom: 2px solid var(--green);
+  padding-bottom: 1px;
+}
+
 .preview-banner {
   position: sticky;
   top: 0;
