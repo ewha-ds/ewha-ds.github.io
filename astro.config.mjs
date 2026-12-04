@@ -3,6 +3,7 @@
 import { defineConfig } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import remarkMath from "remark-math";
+import remarkIns from "remark-ins";
 import rehypeKatex from "rehype-katex";
 
 export default defineConfig({
@@ -15,7 +16,8 @@ export default defineConfig({
 
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath],
+      // remark-ins: ++text++ 구문을 <ins>text</ins> 로 변환 (강조/밑줄 표시용)
+      remarkPlugins: [remarkMath, remarkIns],
       rehypePlugins: [rehypeKatex],
     }),
   },
