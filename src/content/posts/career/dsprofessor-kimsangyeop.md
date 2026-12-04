@@ -7,7 +7,7 @@ author: Seoyeon Jang
 date: 2026-12-04T07:04
 draft: false
 ogImage: /images/mx2s3rs3-760f5g9e.png
-homeImage: /images/mx2sd3z8-o2tsdyvv.png
+homeImage: /images/d15221012b514644c322396d.png
 ---
 **\[교수님 인터뷰\] 데이터사이언스전공 김상엽 교수님을 소개합니다!**
 
