@@ -1,0 +1,11 @@
+/*
+  giscus 댓글창 테마 (src/components/Comments.astro 의 data-theme 에서 사용)
+  기본 light 테마 + 반응 이모지 중 👎(THUMBS_DOWN), 😕(CONFUSED) 숨김.
+  giscus 반응 버튼 순서: 👍 👎 😄 🎉 😕 ❤️ 🚀 👀  (순서가 바뀌면 아래 번호도 수정)
+*/
+@import url("https://giscus.app/themes/light.css");
+
+.gsc-reactions-popover .gsc-emoji-button:nth-child(2),
+.gsc-reactions-popover .gsc-emoji-button:nth-child(5) {
+  display: none !important;
+}
