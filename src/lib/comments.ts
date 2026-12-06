@@ -10,7 +10,7 @@
 */
 export const GISCUS_REPO = "ewha-ds/ewha-ds.github.io";
 export const GISCUS_REPO_ID = "R_kgDOUBJ5Ww";
-export const GISCUS_CATEGORY = "Comments";
-export const GISCUS_CATEGORY_ID = "";
+export const GISCUS_CATEGORY = "Announcements";
+export const GISCUS_CATEGORY_ID = "DIC_kwDOUBJ5W84DMzjo";
 
 export const commentsEnabled = Boolean(GISCUS_REPO_ID && GISCUS_CATEGORY_ID);
