@@ -177,3 +177,9 @@ Node 22 이상 (`package.json` engines, 워크플로우도 Node 22).
 3. **Pages CMS 직접 설치** (MIT): `.pages.yml`을 그대로 쓸 수 있지만 서버·DB 운영이 필요해 후임자 부담이 큼. 최후의 수단.
 
 교체 후 할 일: `HANDOVER.md`의 "글 올리기" 절차 갱신, 편집자 재초대, 블라인드 테스트 1회.
+
+## 패키지 자동 동기화
+
+다른 사람이 패키지를 추가·변경한 커밋을 `git pull` 하면 `.githooks/post-merge` 가 `package-lock.json` 변경을 감지해 `npm ci` 를 자동 실행합니다.
+처음 클론한 뒤 `npm install`(또는 `npm ci`)을 한 번 하면 `prepare` 스크립트가 `git config core.hooksPath .githooks` 를 설정해 훅이 켜집니다.
+빌드 오류 `Cannot find module ...` 이 나면 수동으로 `npm ci` 를 실행하세요.

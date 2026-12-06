@@ -1,0 +1,7 @@
+#!/bin/sh
+# git pull 후 package-lock.json 이 바뀌었으면 패키지를 자동으로 다시 설치합니다.
+# (다른 사람이 패키지를 추가·변경했을 때 로컬 node_modules 가 꼬이지 않도록)
+if git diff --name-only ORIG_HEAD HEAD 2>/dev/null | grep -q '^package-lock.json$'; then
+  echo "[hooks] package-lock.json 변경됨 → npm ci 실행"
+  npm ci --no-audit --no-fund
+fi

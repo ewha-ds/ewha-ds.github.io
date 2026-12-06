@@ -18,6 +18,7 @@ Academic archive site for the EWHA Data Science student council. Content is mana
 - Article and notice detail pages share `src/styles/article.css`. Keep `:root`/`*`/`body` base rules scoped in each component (global `*` breaks KaTeX layout); the base link rule there uses `:where()` so class rules win.
 - View counts: GoatCounter, configured only by `GOATCOUNTER_CODE` in `src/lib/analytics.ts` (empty = off, no visual change).
 - Desktop design is final. Mobile changes go only inside `@media (max-width: 900px)` blocks; don't alter desktop rules.
+- Adding/changing an npm dependency: commit `package.json` and `package-lock.json` together. Local clones auto-run `npm ci` on pull via `.githooks/post-merge` (enabled by the `prepare` script).
 - Operator docs: `HANDOVER.md` (Korean, non-technical). Developer docs: `README.md`.
 
 ## Development
