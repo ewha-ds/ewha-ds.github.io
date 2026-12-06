@@ -367,6 +367,14 @@
   margin: 42px 0;
 }
 
+/* CAREER(인터뷰) 글의 첫 이미지 = 교수님·인물 프로필 사진: 본문 폭으로 늘리지 않고 작게 가운데 */
+.article-content.is-career > p:has(img):not(p:has(img) ~ p) img {
+  width: auto;
+  max-width: min(100%, 300px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* =========================
    MATH
 ========================= */
@@ -933,6 +941,12 @@
 
   .article-content img {
     margin: 28px 0;
+  }
+
+  .article-content.is-career > p:has(img):not(p:has(img) ~ p) img {
+    max-width: min(100%, 220px);
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .article-content hr {

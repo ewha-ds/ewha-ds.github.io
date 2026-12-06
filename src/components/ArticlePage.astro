@@ -243,7 +243,7 @@ const activeCategory =
             </div>
           </aside>
 
-          <main class="article-content">
+          <main class:list={["article-content", { "is-career": post.data.category === "CAREER" }]}>
             <Content />
           </main>
 
