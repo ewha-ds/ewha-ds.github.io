@@ -6,6 +6,7 @@ import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import SEO from "./SEO.astro";
 import ViewCount from "./ViewCount.astro";
+import Comments from "./Comments.astro";
 import "katex/dist/katex.min.css";
 import "../styles/article.css";
 import { titleSize } from "../lib/title";
@@ -281,6 +282,8 @@ const activeCategory =
             }
           </aside>
         </div>
+
+        <Comments />
 
         {
           nextReads.length > 0 && (
