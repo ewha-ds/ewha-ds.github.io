@@ -6,6 +6,12 @@ import Footer from "../components/Footer.astro";
 import SEO from "../components/SEO.astro";
 import FeaturedVisual from "../components/visuals/FeaturedVisual.astro";
 import { titleSize } from "../lib/title";
+import {
+  councilFullKoSubject,
+  councilLineEn,
+  councilEmailDisplay,
+  councilInstagram,
+} from "../lib/council";
 
 const posts = (await getCollection("posts"))
   .filter(isPublished)
@@ -64,7 +70,7 @@ const formattedDate = featured
 
     <SEO
       title="EWHA DS"
-      description="이화여자대학교 제4대 데이터사이언스전공 학생회 피움이 운영하는 학술·진로 콘텐츠 아카이브"
+      description={`${councilFullKoSubject} 운영하는 학술·진로 콘텐츠 아카이브`}
       image="/default-og.png"
     />
 
@@ -713,7 +719,7 @@ const formattedDate = featured
 
         <div class="hero-info">
           <p>
-            이화여자대학교 제4대 데이터사이언스전공 학생회 피움이 <br />
+            {councilFullKoSubject} <br />
             운영하는 학술·진로 콘텐츠 아카이브
           </p>
 
@@ -857,8 +863,7 @@ const formattedDate = featured
 
             <div class="about-description">
               <p>
-                EWHA DS는 이화여자대학교 제4대 데이터사이언스전공 학생회
-                피움이 운영하는 학술·진로 콘텐츠 아카이브입니다.
+                EWHA DS는 {councilFullKoSubject} 운영하는 학술·진로 콘텐츠 아카이브입니다.
               </p>
 
               <p>
@@ -878,7 +883,7 @@ const formattedDate = featured
               <div class="about-info">
                 <span>EWHA WOMANS UNIVERSITY</span>
                 <span>DATA SCIENCE</span>
-                <span>4TH STUDENT COUNCIL PIUM</span>
+                <span>{councilLineEn}</span>
               </div>
             </div>
 
@@ -903,7 +908,7 @@ const formattedDate = featured
                 </a>
 
                 <a
-                  href="https://www.instagram.com/ewha_data/"
+                  href={councilInstagram}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -929,7 +934,7 @@ const formattedDate = featured
                 </span>
 
                 <strong>
-                  dsbloom2026 [at] gmail [dot] com
+                  {councilEmailDisplay}
                 </strong>
               </div>
             </div>

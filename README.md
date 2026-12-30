@@ -104,6 +104,10 @@ src/content/notices/{urlKey}.md   → /notice/{urlKey}/   (목록: /notice)
 | 관리자 (학생회장·학술국장 등) | `ewha-ds` 조직 멤버 (GitHub 계정) | CMS 전체 + 편집자 초대 + GitHub에서 삭제·설정 |
 | 편집자 (학술국원) | Pages CMS Collaborator (이메일 초대, GitHub 계정 불필요) | 글 작성·수정·이미지 업로드 |
 
+## 학생회 정보 (학생회 교체 시)
+
+홈 소개 문구("이화여자대학교 제N대 데이터사이언스전공 학생회 OO이 운영하는 …"), OPERATED BY, 연락 이메일, 인스타그램 링크, 공지의 POSTED BY 표기는 `src/data/council.json` 한 곳에서 읽습니다. 학생회가 바뀌면 Pages CMS의 **학생회 정보** 메뉴에서 기수, 한글 이름, 영문 이름, 이메일, 인스타그램만 고치면 됩니다. 문구 조립(서수, 주격 조사 이/가, 이메일 표시 형식)은 `src/lib/council.ts`가 맡습니다. 필드를 추가하거나 바꿀 때는 `council.json`, `council.ts`, `.pages.yml`을 함께 맞춰 주세요.
+
 ## Featured Visual (홈 대표 도식) 추가
 
 1. `src/components/visuals/YY_MM/이름Visual.astro` 생성

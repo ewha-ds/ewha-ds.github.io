@@ -256,3 +256,41 @@ content:
           message: 'https:// 로 시작하는 전체 주소를 입력하세요.'
         description: '구글폼 등. 넣으면 공지에 "바로가기" 버튼이 생깁니다.'
       - { name: body, component: body }
+
+  # 학생회 정보: 학생회가 바뀔 때 여기만 고치면 홈 소개 문구, OPERATED BY, 연락처, 공지 작성자 표기가 함께 바뀝니다.
+  # 값은 src/data/council.json 에 저장되고 src/lib/council.ts 에서 읽습니다. 필드를 바꾸면 그 두 파일도 맞춰주세요.
+  - name: council
+    label: 학생회 정보
+    type: file
+    path: src/data/council.json
+    fields:
+      - name: generation
+        type: number
+        label: 기수
+        required: true
+        description: '숫자만 입력합니다. 예: 4 → "제4대", "4TH STUDENT COUNCIL"'
+      - name: nameKo
+        type: string
+        label: 학생회 이름 (한글)
+        required: true
+        description: '예: 피움 → "데이터사이언스전공 학생회 피움이 운영하는 …"'
+      - name: nameEn
+        type: string
+        label: 학생회 이름 (영문)
+        required: true
+        description: '예: PIUM. 대문자로 표시되며 OPERATED BY와 공지 작성자(POSTED BY)에 쓰입니다.'
+      - name: email
+        type: string
+        label: 연락 이메일
+        required: true
+        pattern:
+          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: '이메일 주소 형식으로 입력하세요.'
+        description: '화면에는 스팸 방지를 위해 abc [at] gmail [dot] com 형태로 표시됩니다.'
+      - name: instagram
+        type: string
+        label: 학생회 인스타그램 주소
+        required: true
+        pattern:
+          regex: '^https?://.+'
+          message: 'https:// 로 시작하는 전체 주소를 입력하세요.'

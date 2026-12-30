@@ -1,4 +1,5 @@
 ---
+import { councilNameEn } from "../lib/council";
 import { buildToc } from "../lib/toc";
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
@@ -174,7 +175,7 @@ const otherNotices = (await getCollection("notices"))
           <div class="article-meta">
             <div>
               <span>POSTED BY </span>
-              <strong>PIUM</strong>
+              <strong>{councilNameEn}</strong>
             </div>
 
             <div>
