@@ -6,6 +6,7 @@ urlKey: vibe-coding
 author: Sunwoo Park
 date: 2026-12-30T10:10
 draft: false
+visual: 26_12_vibe_coding
 ---
 ### 들어가며
 
