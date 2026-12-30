@@ -4,7 +4,7 @@ title: Vibe Coding-바이브 코딩
 subtitle: AI에게 맡기는 것을 넘어, AI와 만들어가는 법
 urlKey: vibe-coding
 author: Sunwoo Park
-date: 2026-10-16T10:10
+date: 2026-12-30T10:10
 draft: false
 ---
 ### 들어가며
