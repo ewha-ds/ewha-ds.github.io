@@ -5,15 +5,15 @@ subtitle: AI에게 맡기는 것을 넘어, AI와 만들어가는 법
 urlKey: vibe-coding
 author: Sunwoo Park
 date: 2026-10-16T10:10
-draft: true
+draft: false
 ---
 ### 들어가며
 
 안녕하세요. 이화여자대학교 데이터사이언스전공 제4대 학생회 피움입니다.
 
-어느덧 10월도 끝나가고 시험기간이 찾아왔습니다.
+어느덧 2026년도 저물고 2027년이 찾아왔습니다.
 
-다들 시험 준비로 바쁜 하루를 보내고 계실 텐데요. 잠시 머리를 식힐 겸, 이번에는 요즘 많은 관심을 받고 있는 AI 활용법, 바이브 코딩(vibe coding)에 대해 이야기해 보려고 합니다.
+다들 한 해를 마무리하고 새해를 준비하고 계실텐데요, 이번에는 요즘 많은 관심을 받고 있는 AI 활용법, 바이브 코딩(vibe coding)에 대해 이야기해 보려고 합니다.
 
 ## 1. 바이브 코딩이 정확히 무엇인가
 
@@ -25,7 +25,7 @@ draft: true
 
 바이브 코딩의 개념을 처음 듣는다면 ‘AI가 코드를 작성해 준다면, 우리는 더이상 배울 게 없지 않나?’라는 의문이 들 수 있습니다. 그러나 바이브 코딩은 단순히 AI에게 ‘—해줘’식으로 모든 것을 맡기는 코딩 방법은 아닙니다.
 
-![](</images/vibe coding/mvac2jj5-cft23y21.jpg>)
+![](/images/vibe%20coding/mvac2jj5-cft23y21.jpg)
 
 그림1. 바이브 코딩과 전통적 프로그래밍 과정 비교, 출처:servicenow
 
@@ -50,7 +50,7 @@ draft: true
 
 > *"코드를 짜는 도구"에서 "개발을 대신 수행하는 파트너"로*
 
-![](</images/vibe coding/mvac2qak-qnbt40gq.jpg>)
+![](/images/vibe%20coding/mvac2qak-qnbt40gq.jpg)
 
 2021년경 AI는 개발자가 코드를 입력하는 도중 다음에 올 코드 일부를 제안해 주는 자동완성 수준이었습니다. 
 
@@ -60,11 +60,9 @@ draft: true
 
 바이브 코딩은 바로 이런 변화 위에서 가능해진 방식으로, AI가 '코드를 짜는 도구'에서 '개발을 대신 수행하는 파트너'로 역할이 바뀌면서 사람은 구현의 세부 과정보다 무엇을 만들지 정하고 결과를 검토하는 일에 집중하게 되었습니다.
 
-
-
 ### 2.3 바이브 코딩 과정 쉽게 보기
 
-![](</images/vibe coding/mvac2x01-7dsynpfs.jpg>)
+![](/images/vibe%20coding/mvac2x01-7dsynpfs.jpg)
 
 ## 3. 성공적인 바이브 코딩하기
 
@@ -91,9 +89,9 @@ CoT 프롬프팅은 AI에게 답이나 결과물만 요구하지 않고, 중간 
 
 투표 웹사이트 제작을 CoT 프롬프팅을 이용한 방법과 이를 이용하지 않고 만든 방법을 비교해보았습니다. 이용한 AI모델은 **GPT-6 Luna**와 **Claude** 입니다.
 
-![](</images/vibe coding/mvad6j7q-fl9vlcoi.png>)
+![](/images/vibe%20coding/mvad6j7q-fl9vlcoi.png)
 
-![](</images/vibe coding/mvad6ao5-fd3kwclp.png>)
+![](/images/vibe%20coding/mvad6ao5-fd3kwclp.png)
 
 - **GPT 사례**
 
@@ -133,9 +131,8 @@ CoT 프롬프팅은 AI에게 답이나 결과물만 요구하지 않고, 중간 
 
 [https://blog.kakaocloud.com/87](https://blog.kakaocloud.com/87)
 
-[<지식 사전> 프롬프트 엔지니어링이란 ① - Chat-GPT(LLM)를 스마트하게 활용하는 방법](https://blog.kakaocloud.com/85)
+[&lt;지식 사전&gt; 프롬프트 엔지니어링이란 ① - Chat-GPT(LLM)를 스마트하게 활용하는 방법](https://blog.kakaocloud.com/85)
 
 [https://m.blog.naver.com/ydot/224260149627](https://m.blog.naver.com/ydot/224260149627)
 
-[https://litmers.com/blog/바이브코딩이란-장단점-보안-리스크까지-2026-개발팀이-꼭-알아야-할-것들?gad_source=1&gad_campaignid=23976756642&gbraid=0AAAAA-1xxcv5OyI2LQ_dyMD6jIBHU3Coz&gclid=EAIaIQobChMI6NOA2_e4lwMViYu5BR15QTfEEAAYAyAAEgJ-VPD_BwE](https://litmers.com/blog/바이브코딩이란-장단점-보안-리스크까지-2026-개발팀이-꼭-알아야-할-것들?gad_source=1&gad_campaignid=23976756642&gbraid=0AAAAA-1xxcv5OyI2LQ_dyMD6jIBHU3Coz&gclid=EAIaIQobChMI6NOA2_e4lwMViYu5BR15QTfEEAAYAyAAEgJ-VPD_BwE)
-
+[https://litmers.com/blog/바이브코딩이란-장단점-보안-리스크까지-2026-개발팀이-꼭-알아야-할-것들?gad\_source=1&amp;gad\_campaignid=23976756642&amp;gbraid=0AAAAA-1xxcv5OyI2LQ\_dyMD6jIBHU3Coz&amp;gclid=EAIaIQobChMI6NOA2\_e4lwMViYu5BR15QTfEEAAYAyAAEgJ-VPD\_BwE](https://litmers.com/blog/바이브코딩이란-장단점-보안-리스크까지-2026-개발팀이-꼭-알아야-할-것들?gad_source=1&gad_campaignid=23976756642&gbraid=0AAAAA-1xxcv5OyI2LQ_dyMD6jIBHU3Coz&gclid=EAIaIQobChMI6NOA2_e4lwMViYu5BR15QTfEEAAYAyAAEgJ-VPD_BwE)
