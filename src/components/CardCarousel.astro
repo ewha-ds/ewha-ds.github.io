@@ -40,6 +40,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
     }
   </div>
 
+    {
+      total > 1 && (
+        <button class="cc-hint" type="button" aria-label="다음 장 보기">
+          →
+        </button>
+      )
+    }
   </div>
 
   {
@@ -117,6 +124,45 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
     user-select: none;
     -webkit-user-drag: none;
+  }
+
+  /* 처음 한 번만 보이는 안내 화살표. 한 장이라도 넘기면 사라짐 */
+  .cc-hint {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--text);
+
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition:
+      opacity 240ms ease,
+      background 160ms ease;
+  }
+
+  .cc-hint:hover {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  .cc-hint.gone {
+    opacity: 0;
+    pointer-events: none;
   }
 
   /* 좌우 버튼은 카드 아래 막대에 두어 그림을 가리지 않게 */
@@ -202,6 +248,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
       max-width: 100%;
       margin-bottom: 36px;
     }
+
+    .cc-hint {
+      right: 8px;
+      width: 38px;
+      height: 38px;
+      font-size: 16px;
+    }
   }
 </style>
 
@@ -213,6 +266,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     const next = root.querySelector<HTMLButtonElement>(".cc-next");
     const dots = Array.from(root.querySelectorAll<HTMLElement>(".cc-dot"));
     const current = root.querySelector<HTMLElement>(".cc-current");
+    const hint = root.querySelector<HTMLButtonElement>(".cc-hint");
     if (!track || slides.length < 2) continue;
 
     let index = 0;
@@ -224,6 +278,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
       if (next) next.disabled = index === slides.length - 1;
       dots.forEach((d, i) => d.classList.toggle("active", i === index));
       if (current) current.textContent = String(index + 1).padStart(2, "0");
+      if (index > 0) hint?.classList.add("gone");
     };
 
     const go = (i: number) => {
@@ -237,6 +292,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
       frame = requestAnimationFrame(update);
     });
 
+    hint?.addEventListener("click", () => go(index + 1));
     prev?.addEventListener("click", () => go(index - 1));
     next?.addEventListener("click", () => go(index + 1));
 
