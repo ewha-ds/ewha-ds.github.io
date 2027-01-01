@@ -1,0 +1,247 @@
+---
+import { ALL_MOODS, USES, characterSrc } from "../lib/characters";
+import { councilEmailDisplay } from "../lib/council";
+
+/*
+  이스터에그 (평소 화면에는 아무것도 보이지 않음). Footer에 들어 있어 Footer가 있는 모든 페이지에서 동작합니다.
+  1. 하단 "EST. 2026"을 빠르게 5번 누르기 → 24가지 표정 중 하나가 오른쪽 아래에서 튀어나옴
+  2. 코나미 코드 (↑↑↓↓←→←→BA) → 네 캐릭터가 화면 아래를 가로질러 지나감
+  3. 개발자 도구 콘솔 → 탐이 인사
+  캐릭터 목록은 src/lib/characters.ts
+*/
+const moods = ALL_MOODS;
+const parade = USES.parade.map((p) => characterSrc(p.character, p.mood));
+---
+
+<div
+  id="easter-eggs"
+  hidden
+  data-moods={JSON.stringify(moods)}
+  data-parade={JSON.stringify(parade)}
+  data-email={councilEmailDisplay}
+>
+</div>
+
+<style is:global>
+  .egg-pop {
+    position: fixed;
+    right: 24px;
+    bottom: 0;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    pointer-events: none;
+
+    transform: translateY(110%);
+    transition: transform 420ms cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+
+  .egg-pop.up {
+    transform: translateY(-12px);
+  }
+
+  .egg-pop img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+  }
+
+  .egg-bubble {
+    padding: 6px 12px;
+
+    border: 1px solid #dce4e1;
+    border-radius: 999px;
+    background: #fff;
+    color: #00664f;
+
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .egg-parade {
+    position: fixed;
+    left: 0;
+    bottom: 8px;
+    z-index: 1000;
+
+    display: flex;
+    gap: 18px;
+
+    pointer-events: none;
+
+    animation: egg-walk 7s linear forwards;
+  }
+
+  .egg-parade img {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+
+    animation: egg-hop 520ms ease-in-out infinite alternate;
+  }
+
+  .egg-parade img:nth-child(2) {
+    animation-delay: 130ms;
+  }
+
+  .egg-parade img:nth-child(3) {
+    animation-delay: 260ms;
+  }
+
+  .egg-parade img:nth-child(4) {
+    animation-delay: 390ms;
+  }
+
+  @keyframes egg-walk {
+    from {
+      transform: translateX(-110%);
+    }
+    to {
+      transform: translateX(100vw);
+    }
+  }
+
+  @keyframes egg-hop {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-14px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .egg-pop {
+      transition: none;
+    }
+
+    .egg-parade,
+    .egg-parade img {
+      animation-duration: 0.01ms;
+      animation-iteration-count: 1;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .egg-pop {
+      right: 12px;
+    }
+
+    .egg-pop img {
+      width: 130px;
+      height: 130px;
+    }
+
+    .egg-parade img {
+      width: 64px;
+      height: 64px;
+    }
+  }
+</style>
+
+<script>
+  const root = document.getElementById("easter-eggs");
+
+  if (root) {
+    type Mood = { src: string; name: string; label: string };
+    const moods: Mood[] = JSON.parse(root.dataset.moods || "[]");
+    const parade: string[] = JSON.parse(root.dataset.parade || "[]");
+
+    // 1. EST. 2026 다섯 번 누르기
+    const est = document.querySelector<HTMLElement>("[data-egg-est]");
+    let clicks: number[] = [];
+    let last = -1;
+    let popping = false;
+
+    const pop = () => {
+      if (popping || moods.length === 0) return;
+      popping = true;
+
+      let i = Math.floor(Math.random() * moods.length);
+      if (i === last) i = (i + 1) % moods.length;
+      last = i;
+      const m = moods[i];
+
+      const el = document.createElement("div");
+      el.className = "egg-pop";
+      el.setAttribute("aria-hidden", "true");
+      const img = new Image();
+      img.src = m.src;
+      img.alt = "";
+      const bubble = document.createElement("div");
+      bubble.className = "egg-bubble";
+      bubble.textContent = `${m.name} : ${m.label}`;
+      el.append(bubble, img);
+      document.body.append(el);
+
+      img.decode().catch(() => {}).finally(() => {
+        requestAnimationFrame(() => el.classList.add("up"));
+        setTimeout(() => el.classList.remove("up"), 2600);
+        setTimeout(() => {
+          el.remove();
+          popping = false;
+        }, 3200);
+      });
+    };
+
+    est?.addEventListener("click", () => {
+      const now = Date.now();
+      clicks = clicks.filter((t) => now - t < 2500);
+      clicks.push(now);
+      if (clicks.length >= 5) {
+        clicks = [];
+        pop();
+      }
+    });
+
+    // 2. 코나미 코드
+    const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+    let pos = 0;
+    let walking = false;
+
+    window.addEventListener("keydown", (e) => {
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      pos = key === code[pos] ? pos + 1 : key === code[0] ? 1 : 0;
+      if (pos < code.length) return;
+      pos = 0;
+      if (walking || parade.length === 0) return;
+      walking = true;
+
+      const el = document.createElement("div");
+      el.className = "egg-parade";
+      el.setAttribute("aria-hidden", "true");
+      for (const src of parade) {
+        const img = new Image();
+        img.src = src;
+        img.alt = "";
+        el.append(img);
+      }
+      document.body.append(el);
+      el.addEventListener("animationend", (ev) => {
+        if (ev.target !== el) return;
+        el.remove();
+        walking = false;
+      });
+    });
+
+    // 3. 콘솔 인사
+    const email = root.dataset.email;
+    console.log(
+      "%c 탐이: 개발자 도구까지 열어 보셨군요!",
+      "color:#00664f;font-size:16px;font-weight:800;padding:6px 0;",
+    );
+    console.log(
+      "%cEWHA DS는 데이터사이언스전공 학생회 학술국이 만드는 아카이브예요.\n" +
+        "글을 써 보고 싶거나 사이트를 같이 만들고 싶다면 연락 주세요" +
+        (email ? `: ${email}` : "."),
+      "color:#707674;font-size:12px;line-height:1.6;",
+    );
+  }
+</script>

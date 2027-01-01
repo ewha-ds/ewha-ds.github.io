@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import { isPreviewOnly, isScheduled, previewStatus, formatDateTime } from "../../lib/posts";
 import { newsTypeLabel } from "../../lib/news";
+import EmptyState from "../../components/EmptyState.astro";
 
 // 임시저장 글 목록. 사이트 메뉴에는 없고, 주소를 아는 사람만 들어옵니다.
 const drafts = (await getCollection("posts"))
@@ -104,13 +105,13 @@ const draftNews = (await getCollection("news"))
             (북마크바가 안 보이면 Chrome에서 Cmd+Shift+B / Ctrl+Shift+B)
             <br /><a class="bookmarklet" href={bookmarklet} onclick="event.preventDefault(); alert('클릭이 아니라 북마크바로 끌어다 놓으세요.');">EWHA DS 미리보기</a>
           </li>
-          <li>Pages CMS에서 글·소식를 저장하고 2~3분 뒤, 그 글이 열린 상태로 북마크를 누르면 미리보기가 새 탭으로 열립니다.</li>
+          <li>Pages CMS에서 글·소식을 저장하고 2~3분 뒤, 그 글이 열린 상태로 북마크를 누르면 미리보기가 새 탭으로 열립니다.</li>
         </ol>
       </div>
 
       {
         drafts.length === 0 ? (
-          <div class="empty">공개 전인 글이 없습니다.</div>
+          <EmptyState use="emptyPreview" text="공개 전인 글이 없습니다." />
         ) : (
           drafts.map((post) => (
             <a class="item" href={`/preview/${post.id}/`}>
@@ -125,7 +126,7 @@ const draftNews = (await getCollection("news"))
       <h2>소식</h2>
       {
         draftNews.length === 0 ? (
-          <div class="empty">공개 전인 소식가 없습니다.</div>
+          <div class="empty">공개 전인 소식이 없습니다.</div>
         ) : (
           draftNews.map((entry) => (
             <a class="item" href={`/preview/news/${entry.id}/`}>

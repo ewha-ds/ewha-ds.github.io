@@ -59,6 +59,14 @@ src/content/news/{urlKey}.md   → /news/{urlKey}/   (목록: /news)
 
 - `:root` 색상·`*` box-sizing·`body` 같은 기본 규칙은 각 컴포넌트의 `<style>`에 둡니다. 전역으로 옮기면 본문 수식(KaTeX) 레이아웃이 바뀝니다.
 
+## 캐릭터 · 반응 버튼 · 이스터에그
+
+- 캐릭터 이미지 `public/images/characters/{캐릭터}-{표정}.png` (제5대 DA:ON 캐릭터 4종 × 표정 6개). 목록과 쓰는 곳은 `src/lib/characters.ts` 한 곳.
+- 빈 목록 화면 `src/components/EmptyState.astro` (카테고리에 글이 없을 때, 미리보기 목록), 404 페이지 캐릭터.
+- 반응 버튼 `src/components/Reactions.astro`: 글·소식 본문 아래. 숫자 저장은 Cloudflare Worker (`workers/reactions/`, 설치법은 그 폴더 README). `src/lib/reactions.ts`의 주소가 비어 있으면 버튼이 보이지 않습니다.
+- 이스터에그 `src/components/EasterEggs.astro` (Footer에 포함): 하단 "EST. 2026" 5번 누르기, 코나미 코드(↑↑↓↓←→←→BA), 개발자 도구 콘솔 인사.
+- 학생회가 바뀌어 캐릭터를 바꾸면 이미지 파일과 `characters.ts`만 고치면 됩니다. 반응 key는 바꾸지 않습니다.
+
 ## 조회수 (GoatCounter)
 
 - 설정은 `src/lib/analytics.ts`의 `GOATCOUNTER_CODE` 한 곳. 비우면 집계·표시가 모두 꺼지고 화면은 조회수가 없던 때와 같습니다.

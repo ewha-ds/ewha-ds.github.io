@@ -8,6 +8,7 @@ import Footer from "./Footer.astro";
 import SEO from "./SEO.astro";
 import ViewCount from "./ViewCount.astro";
 import CardCarousel from "./CardCarousel.astro";
+import Reactions from "./Reactions.astro";
 import "../styles/article.css";
 import { titleSize } from "../lib/title";
 import { isPublished } from "../lib/posts";
@@ -242,6 +243,8 @@ const otherNews = (await getCollection("news"))
             }
 
             <Content />
+
+            <Reactions />
           </div>
 
           <aside class="right-rail">

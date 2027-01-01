@@ -6,7 +6,7 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import SEO from "../../components/SEO.astro";
 
-// 구조·스타일은 tech.astro 등 카테고리 페이지와 같습니다. 고정 소식가 먼저, 그다음 최신순.
+// 구조·스타일은 tech.astro 등 카테고리 페이지와 같습니다. 고정 소식이 먼저, 그다음 최신순.
 const newsItems = (await getCollection("news"))
   .filter(isPublished)
   .sort(sortNews);
@@ -453,11 +453,11 @@ const shortDate = (d: Date) => d.toLocaleDateString("en-US");
               ))}
             </div>
           ) : (
-            <div class="empty">아직 등록된 소식가 없습니다.</div>
+            <div class="empty">아직 등록된 소식이 없습니다.</div>
           )
         }
 
-        <div class="empty filter-empty" hidden>이 종류의 소식가 아직 없습니다.</div>
+        <div class="empty filter-empty" hidden>이 종류의 소식이 아직 없습니다.</div>
       </section>
 
       <Footer />

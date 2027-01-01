@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { isPublished } from "../lib/posts";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import EmptyState from "../components/EmptyState.astro";
 import SEO from "../components/SEO.astro";
 
 const posts = (await getCollection("posts"))
@@ -342,7 +343,7 @@ const latest = posts[0];
               ))}
             </div>
           ) : (
-            <div class="empty">아직 등록된 글이 없습니다.</div>
+            <EmptyState text="아직 등록된 글이 없습니다." sub="탐이가 첫 글을 준비하고 있어요. 조금만 기다려 주세요." />
           )
         }
       </section>

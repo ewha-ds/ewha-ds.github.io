@@ -1,0 +1,105 @@
+/*
+  학생회 캐릭터 (제5대 DA:ON, 2027).
+  이미지: public/images/characters/{character}-{mood}.png (배경 투명 PNG)
+
+  학생회가 바뀌어 캐릭터를 바꾸려면
+    1. public/images/characters/ 의 이미지를 같은 이름으로 덮어쓰거나,
+    2. 새 이름으로 올리고 아래 목록(CHARACTERS)을 고치면 됩니다.
+  캐릭터를 쓰는 곳: 빈 목록 화면(EmptyState), 404, 반응 버튼(Reactions), 이스터에그(EasterEggs).
+  쓰는 곳마다 어떤 표정을 쓰는지는 아래 USES 에 모여 있습니다.
+*/
+
+export const CHARACTERS = [
+  {
+    key: "nori",
+    name: "노리",
+    team: "문화국",
+    moods: [
+      { key: "excited", label: "신남" },
+      { key: "wink", label: "윙크" },
+      { key: "sing", label: "노래" },
+      { key: "surprised", label: "깜짝" },
+      { key: "love", label: "반함" },
+      { key: "sleep", label: "쿨쿨" },
+    ],
+  },
+  {
+    key: "nanu",
+    name: "나누",
+    team: "복지국",
+    moods: [
+      { key: "yum", label: "냠냠" },
+      { key: "share", label: "나눔" },
+      { key: "wink", label: "윙크" },
+      { key: "squish", label: "말랑" },
+      { key: "teary", label: "울먹" },
+      { key: "sleep", label: "쿨쿨" },
+    ],
+  },
+  {
+    key: "tami",
+    name: "탐이",
+    team: "학술국",
+    moods: [
+      { key: "focus", label: "집중" },
+      { key: "eureka", label: "깨달음" },
+      { key: "curious", label: "갸우뚱" },
+      { key: "allnighter", label: "밤샘" },
+      { key: "pass", label: "합격" },
+      { key: "wink", label: "윙크" },
+    ],
+  },
+  {
+    key: "ali",
+    name: "알리",
+    team: "전체공지",
+    moods: [
+      { key: "shout", label: "외침" },
+      { key: "shine", label: "반짝" },
+      { key: "surprised", label: "깜짝" },
+      { key: "wink", label: "윙크" },
+      { key: "off", label: "꺼짐" },
+      { key: "please", label: "부탁" },
+    ],
+  },
+] as const;
+
+export const characterSrc = (character: string, mood: string) =>
+  `/images/characters/${character}-${mood}.png`;
+
+// 이스터에그용: 24개 표정 전체 목록
+export const ALL_MOODS = CHARACTERS.flatMap((c) =>
+  c.moods.map((m) => ({
+    src: characterSrc(c.key, m.key),
+    name: c.name,
+    label: m.label,
+  })),
+);
+
+// 쓰는 곳별 표정
+export const USES = {
+  // 글이 없는 카테고리 목록
+  emptyList: { character: "tami", mood: "allnighter", alt: "밤샘 중인 탐이" },
+  // 공개 전 글이 없는 미리보기 목록
+  emptyPreview: { character: "nanu", mood: "sleep", alt: "자고 있는 나누" },
+  // 404
+  notFound: { character: "nori", mood: "surprised", alt: "깜짝 놀란 노리" },
+  // 코나미 코드 행진에 나오는 네 캐릭터
+  parade: [
+    { character: "nori", mood: "excited" },
+    { character: "nanu", mood: "yum" },
+    { character: "tami", mood: "pass" },
+    { character: "ali", mood: "shout" },
+  ],
+} as const;
+
+/*
+  반응 버튼. key는 저장소(Cloudflare)에 저장되는 이름이라 한번 정하면 바꾸지 마세요.
+  캐릭터 그림과 문구(label)는 바꿔도 기존 숫자가 유지됩니다.
+*/
+export const REACTIONS = [
+  { key: "insight", label: "유익해요", character: "tami", mood: "eureka" },
+  { key: "love", label: "좋아요", character: "nori", mood: "love" },
+  { key: "new", label: "새로워요", character: "ali", mood: "shine" },
+  { key: "cheer", label: "응원해요", character: "nanu", mood: "share" },
+] as const;

@@ -1,9 +1,21 @@
+---
+import EasterEggs from "./EasterEggs.astro";
+---
+
 <footer class="footer">
   <span>EWHA DS</span>
-  <span>EST. 2026 · EWHA DATA SCIENCE ARCHIVE</span>
+  <span><span data-egg-est>EST. 2026</span> · EWHA DATA SCIENCE ARCHIVE</span>
 </footer>
 
+<EasterEggs />
+
 <style>
+  /* 이스터에그: EST. 2026 (components/EasterEggs.astro). 모양은 그대로, 누를 수 있게만 */
+  [data-egg-est] {
+    cursor: default;
+    user-select: none;
+  }
+
   .footer {
     border-top: 1px solid var(--line);
 

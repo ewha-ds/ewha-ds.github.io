@@ -8,6 +8,7 @@ import SEO from "./SEO.astro";
 import ViewCount from "./ViewCount.astro";
 import Comments from "./Comments.astro";
 import CardCarousel from "./CardCarousel.astro";
+import Reactions from "./Reactions.astro";
 import "katex/dist/katex.min.css";
 import "../styles/article.css";
 import { titleSize } from "../lib/title";
@@ -266,6 +267,8 @@ const activeCategory =
                 <CardCarousel images={cards} title={post.data.title} />
               </div>
             )}
+
+            <Reactions />
           </main>
 
           <aside class="right-rail">

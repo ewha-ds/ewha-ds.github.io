@@ -1,0 +1,10 @@
+# Cloudflare Worker: EWHA DS 반응 버튼 저장소. 설치 방법은 README.md
+name = "ewhads-reactions"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ewhads-reactions"
+# npx wrangler d1 create ewhads-reactions 실행 후 나오는 database_id 를 붙여넣으세요
+database_id = "REPLACE_WITH_DATABASE_ID"

@@ -2,6 +2,10 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import SEO from "../components/SEO.astro";
+import { USES, characterSrc } from "../lib/characters";
+
+// 이스터에그: 잘못 들어온 사람만 보는 캐릭터 (src/lib/characters.ts USES.notFound)
+const peek = USES.notFound;
 ---
 
 <html lang="ko">
@@ -238,6 +242,43 @@ import SEO from "../components/SEO.astro";
         left: 90%;
       }
 
+      /* 선 아래에서 고개를 내민 캐릭터 */
+      .peek {
+        position: absolute;
+        left: 81%;
+        bottom: -26px;
+
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+
+        transform: translateX(-50%);
+        animation: peek-up 900ms 300ms ease-out both;
+      }
+
+      @keyframes peek-up {
+        from {
+          transform: translate(-50%, 70%);
+        }
+        to {
+          transform: translate(-50%, 0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .peek {
+          animation: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .peek {
+          width: 88px;
+          height: 88px;
+          bottom: -18px;
+        }
+      }
+
       .missing {
         position: absolute;
 
@@ -314,6 +355,8 @@ import SEO from "../components/SEO.astro";
 
             <div class="node three"></div>
             <div class="node four"></div>
+
+            <img class="peek" src={characterSrc(peek.character, peek.mood)} alt={peek.alt} width="120" height="120" />
           </div>
         </div>
 
