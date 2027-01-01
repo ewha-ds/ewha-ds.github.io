@@ -16,8 +16,11 @@ const parade = USES.parade.map((p) => {
   const c = CHARACTERS.find((x) => x.key === p.character)!;
   return c.moods.map((m) => characterSrc(c.key, m.key));
 });
-// 게임 결과 화면의 캐릭터 소개 (캐릭터마다 첫 번째 표정)
-const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characterSrc(c.key, c.moods[0].key) }));
+// 게임 시작·결과 화면의 캐릭터 소개 (표정은 USES.intro)
+const intro = USES.intro.map((p) => {
+  const c = CHARACTERS.find((x) => x.key === p.character)!;
+  return { name: c.name, team: c.team, src: characterSrc(c.key, p.mood) };
+});
 ---
 
 <div
@@ -509,7 +512,7 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
         const GRAV = 0.0026;
         const JUMP = -0.86;
         let obstacles: { x: number; w: number; h: number; text: string; fly: boolean }[] = [];
-        let speed = 0.34;
+        let speed = 0.42;
         let dist = 0;
         let nextGap = 300; // 첫 장애물까지 거리
         let last = 0;
@@ -529,8 +532,16 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
         const spawn = () => {
           const text = WORDS[Math.floor(Math.random() * WORDS.length)];
           const w = Math.max(34, ctx.measureText(text).width + 20);
-          const fly = dist > 1500 && Math.random() < 0.25;
+          const fly = dist > 800 && Math.random() < 0.3;
           obstacles.push({ x: W + 10, w, h: fly ? 24 : 26 + Math.random() * 14, text, fly });
+          // 가끔 바닥 장애물 두 개가 붙어서 나옴 (더 멀리 뛰어야 함)
+          if (!fly && dist > 800 && Math.random() < 0.2) {
+            const t2 = WORDS[Math.floor(Math.random() * WORDS.length)];
+            const w2 = Math.max(34, ctx.measureText(t2).width + 20);
+            obstacles.push({ x: W + 14 + w, w: w2, h: 26 + Math.random() * 14, text: t2, fly: false });
+            return w + w2 + 4; // 다음 장애물은 그만큼 더 뒤에
+          }
+          return 0;
         };
 
         const draw = () => {
@@ -587,8 +598,8 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
           const dt = Math.min(now - last, 34);
           last = now;
 
-          // 처음엔 느리게, 1초마다 조금씩 빨라져 약 45초 뒤 최고 속도 (처음의 약 2.5배)
-          speed = 0.34 + Math.min(((now - t0) / 1000) * 0.011, 0.5);
+          // 1초마다 조금씩 빨라져 약 40초 뒤 최고 속도 (처음의 약 2.4배)
+          speed = 0.42 + Math.min(((now - t0) / 1000) * 0.015, 0.6);
           dist += speed * dt;
 
           p.vy += GRAV * dt;
@@ -599,9 +610,9 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
           obstacles = obstacles.filter((o) => o.x + o.w > -10);
           nextGap -= speed * dt;
           if (nextGap <= 0) {
-            spawn();
-            // 장애물 간격을 시간으로 정함 (0.75~1.5초). 빨라져도 점프 한 번 거리보다 넓게 유지
-            nextGap = speed * (750 + Math.random() * 750);
+            const extra = spawn();
+            // 장애물 간격을 시간으로 정함 (0.65~1.3초). 점프 한 번(약 0.66초)보다는 길게 유지
+            nextGap = speed * (650 + Math.random() * 650) + extra;
           }
 
           const score = Math.floor(dist / 10);

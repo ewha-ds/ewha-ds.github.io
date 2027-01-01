@@ -84,12 +84,19 @@ export const USES = {
   emptyPreview: { character: "nanu", mood: "sleep", alt: "자고 있는 나누" },
   // 404
   notFound: { character: "nori", mood: "surprised", alt: "깜짝 놀란 노리" },
-  // 코나미 코드 행진에 나오는 네 캐릭터
+  // daon 행진에 나오는 네 캐릭터
   parade: [
     { character: "nori", mood: "excited" },
     { character: "nanu", mood: "yum" },
     { character: "tami", mood: "pass" },
     { character: "ali", mood: "shout" },
+  ],
+  // 미니게임 시작·종료 화면의 캐릭터 소개 (좌우 대칭인 표정이어야 이름과 가운데가 맞음)
+  intro: [
+    { character: "nori", mood: "excited" },
+    { character: "nanu", mood: "yum" },
+    { character: "tami", mood: "focus" },
+    { character: "ali", mood: "shine" },
   ],
 } as const;
 
