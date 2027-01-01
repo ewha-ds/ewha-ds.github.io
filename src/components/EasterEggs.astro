@@ -7,7 +7,7 @@ import { councilEmailDisplay } from "../lib/council";
   1. 하단 "EST. 2026"을 빠르게 5번 누르기 → 24가지 표정 중 하나가 오른쪽 아래에서 튀어나옴
   2. 키보드로 daon 입력 → 네 캐릭터가 화면 아래를 가로질러 지나감
   3. 상단 EWHA DS 로고 길게 누르기 (0.7초) → 달리기 미니게임 "다온 런" (점프로 장애물 피하기), 끝나면 점수와 캐릭터 소개
-  4. 개발자 도구 콘솔 → 탐이 인사
+  4. 개발자 도구 콘솔 → 탐이 인사와 글쓰기 안내 (학생회 메일)
   캐릭터 목록은 src/lib/characters.ts
 */
 const moods = ALL_MOODS;
@@ -23,6 +23,7 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
   data-parade={JSON.stringify(parade)}
   data-intro={JSON.stringify(intro)}
   data-email={councilEmailDisplay}
+  data-greet={characterSrc("tami", "eureka")}
 >
 </div>
 
@@ -486,14 +487,22 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
 
         const img = new Image();
         img.src = runner.src;
+        // 그릴 크기 (비율 유지). 이미지가 뜬 뒤 계산
+        let dw = 56;
+        let dh = 56;
+        const fit = () => {
+          const k = Math.min(SIZE / img.naturalWidth, SIZE / img.naturalHeight);
+          dw = img.naturalWidth * k;
+          dh = img.naturalHeight * k;
+        };
 
         const GROUND = H - 28;
-        const SIZE = 56;
+        const SIZE = 60;
         const p = { x: 48, y: GROUND - SIZE, vy: 0 };
         const GRAV = 0.0026;
         const JUMP = -0.86;
         let obstacles: { x: number; w: number; h: number; text: string; fly: boolean }[] = [];
-        let speed = 0.32;
+        let speed = 0.34;
         let dist = 0;
         let nextGap = 500;
         let last = 0;
@@ -549,13 +558,16 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
           }
           // 러너 (달릴 때 살짝 흔들림)
           const bob = p.y >= GROUND - SIZE - 0.5 ? Math.sin(dist / 18) * 2 : 0;
-          if (img.complete) ctx.drawImage(img, p.x, p.y + bob, SIZE, SIZE);
+          // 원래 비율 유지: SIZE 상자 안에 맞추고 바닥·가운데 정렬
+          if (img.complete && img.naturalWidth) {
+            ctx.drawImage(img, p.x + (SIZE - dw) / 2, p.y + bob + (SIZE - dh), dw, dh);
+          }
         };
 
         const hit = () =>
           obstacles.some((o) => {
             const oy = o.fly ? GROUND - SIZE - 22 : GROUND - o.h;
-            const px = p.x + 10, py = p.y + 8, pw = SIZE - 20, ph = SIZE - 12;
+            const px = p.x + (SIZE - dw) / 2 + dw * 0.18, py = p.y + (SIZE - dh) + dh * 0.15, pw = dw * 0.64, ph = dh * 0.8;
             return px < o.x + o.w - 3 && px + pw > o.x + 3 && py < oy + o.h - 2 && py + ph > oy + 2;
           });
 
@@ -568,7 +580,8 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
           const dt = Math.min(now - last, 34);
           last = now;
 
-          speed = 0.32 + Math.min((now - t0) / 60000, 0.35);
+          // 처음엔 느리게, 1초마다 조금씩 빨라져 약 45초 뒤 최고 속도 (처음의 약 2.5배)
+          speed = 0.34 + Math.min(((now - t0) / 1000) * 0.011, 0.5);
           dist += speed * dt;
 
           p.vy += GRAV * dt;
@@ -596,6 +609,7 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
         };
 
         const begin = () => {
+          if (img.naturalWidth) fit();
           running = true;
           raf = requestAnimationFrame(loop);
         };
@@ -669,17 +683,24 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
       });
     }
 
-    // 4. 콘솔 인사
+    // 4. 콘솔 인사 (학술국 캐릭터 탐이)
     const email = root.dataset.email;
+    const tami = root.dataset.greet;
+    if (tami) {
+      // 크롬 등에서는 콘솔에 탐이 그림이 함께 보임
+      console.log(
+        "%c ",
+        `font-size:1px;padding:44px 34px;background:url(${location.origin}${tami}) no-repeat center/contain;`,
+      );
+    }
     console.log(
-      "%c 탐이: 개발자 도구까지 열어 보셨군요!",
-      "color:#00664f;font-size:16px;font-weight:800;padding:6px 0;",
+      "%c탐이: 개발자 도구까지 열어 보셨네요! 이런 거 꽤 익숙하신가 봐요?",
+      "color:#00664f;font-size:15px;font-weight:800;padding:4px 0;",
     );
     console.log(
-      "%cEWHA DS는 데이터사이언스전공 학생회 학술국이 만드는 아카이브예요.\n" +
-        "글을 써 보고 싶거나 사이트를 같이 만들고 싶다면 연락 주세요" +
-        (email ? `: ${email}` : "."),
-      "color:#707674;font-size:12px;line-height:1.6;",
+      "%c혹시 데이터사이언스도 좋아하세요? EWHA DS에 글을 써 보고 싶다면 학생회 메일로 연락 주세요." +
+        (email ? `\n${email}` : ""),
+      "color:#171a19;font-size:12px;line-height:1.7;",
     );
   }
 </script>
