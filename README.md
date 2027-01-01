@@ -46,6 +46,7 @@ src/content/news/{urlKey}.md   → /news/{urlKey}/   (목록: /news)
 - 종류(`type`): `EVENT` 행사 소식 / `PROGRAM` 학과 사업 / `GENERAL` 학생회(취임사, 학생회 안내 등). 이름은 `src/lib/news.ts`. 종류를 추가하려면 스키마 enum, `news.ts`, `.pages.yml` 선택지 세 곳을 함께 수정.
 - `pinned: true`면 목록 맨 위 고정. `image`는 포스터(링크 공유 이미지 겸용), `link`는 신청 버튼.
 - `cards`(카드뉴스 이미지 목록)가 있으면 포스터 대신 옆으로 넘기는 슬라이드(`src/components/CardCarousel.astro`)로 보입니다. 공유 이미지는 `image`, 없으면 첫 장.
+- 글(TECH·RESEARCH·CAREER)에도 같은 `cards` 필드가 있습니다. 넣으면 본문 맨 아래에 슬라이드가 붙습니다 (`ArticlePage.astro`).
 - 2027-01 NOTICE에서 이름을 바꿨습니다. 옛 주소 `/notice`, `/notice/{id}`는 `astro.config.mjs`의 `redirects`로 `/news`에 연결됩니다.
 - `subtitle`(한 줄 설명)은 선택. 목록 카드·제목 아래·공유 설명에 쓰입니다.
 - `author`(작성자)는 선택. 비우면 현재 학생회 영문 이름(`src/data/council.json`)이 POSTED BY에 들어가므로, 학생회가 바뀌면 예전 소식 표기도 바뀝니다. 기록으로 남길 글은 작성자를 적습니다.

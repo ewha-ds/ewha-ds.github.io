@@ -7,6 +7,7 @@ import Footer from "./Footer.astro";
 import SEO from "./SEO.astro";
 import ViewCount from "./ViewCount.astro";
 import Comments from "./Comments.astro";
+import CardCarousel from "./CardCarousel.astro";
 import "katex/dist/katex.min.css";
 import "../styles/article.css";
 import { titleSize } from "../lib/title";
@@ -21,6 +22,8 @@ interface Props {
 const { post, preview } = Astro.props;
 
 const { Content, headings } = await render(post);
+// 카드뉴스 (선택): 본문 맨 아래 슬라이드. 빈 칸은 제외
+const cards = (post.data.cards ?? []).filter((c) => c && c.trim());
 
 const formattedDate = post.data.date
   .toLocaleDateString("en-US", {
@@ -73,6 +76,17 @@ const activeCategory =
     />
 
     <style>
+      /* 본문 맨 아래 카드뉴스: 본문과 간격 */
+      .post-cards {
+        margin-top: 64px;
+      }
+
+      @media (max-width: 900px) {
+        .post-cards {
+          margin-top: 44px;
+        }
+      }
+
       :root {
         --green: #00664f;
         --green-dark: #004b3c;
@@ -246,6 +260,12 @@ const activeCategory =
 
           <main class:list={["article-content", { "is-career": post.data.category === "CAREER" }]}>
             <Content />
+
+            {cards.length > 0 && (
+              <div class="post-cards">
+                <CardCarousel images={cards} title={post.data.title} />
+              </div>
+            )}
           </main>
 
           <aside class="right-rail">

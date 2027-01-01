@@ -36,6 +36,9 @@ const posts = defineCollection({
     // 홈 대표 이미지. visual(도식)이 없을 때 그 자리에 들어감.
     homeImage: z.string().optional(),
 
+    // 카드뉴스 이미지 목록 (선택). 본문 맨 아래에 옆으로 넘기는 슬라이드로 표시
+    cards: z.array(z.string()).nullish(),
+
     // 빠뜨리면 비공개. 공개하려면 draft: false 를 명시해야 함.
     draft: z.boolean().default(true),
   }),
