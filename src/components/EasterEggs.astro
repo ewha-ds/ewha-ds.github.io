@@ -4,7 +4,7 @@ import { councilEmailDisplay } from "../lib/council";
 
 /*
   이스터에그 (평소 화면에는 아무것도 보이지 않음). Footer에 들어 있어 Footer가 있는 모든 페이지에서 동작합니다.
-  1. 하단 "EST. 2026"을 빠르게 5번 누르기 → 24가지 표정 중 하나가 오른쪽 아래에서 튀어나옴
+  1. 하단 푸터(EWHA DS · EST. 2026 …) 아무 곳이나 빠르게 5번 누르기 → 24가지 표정 중 하나가 표정에 맞는 대사와 함께 오른쪽 아래에서 튀어나옴
   2. 키보드로 daon 입력 후 엔터 → 네 캐릭터가 화면 아래를 가로질러 지나감 (할 때마다 표정이 무작위, 여러 번 하면 여러 줄)
   3. 상단 EWHA DS 로고 길게 누르기 (0.7초) → 달리기 미니게임 "다온 런" (점프로 장애물 피하기), 끝나면 점수와 캐릭터 소개
   4. 개발자 도구 콘솔 → 탐이 인사와 글쓰기 안내 (학생회 메일)
@@ -73,8 +73,9 @@ const intro = USES.intro.map((p) => {
     font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
+    letter-spacing: 0.02em;
+    max-width: calc(100vw - 48px);
+    text-align: center;
   }
 
   .egg-parade {
@@ -321,11 +322,11 @@ const intro = USES.intro.map((p) => {
   const root = document.getElementById("easter-eggs");
 
   if (root) {
-    type Mood = { src: string; name: string; label: string };
+    type Mood = { src: string; name: string; label: string; line: string };
     const moods: Mood[] = JSON.parse(root.dataset.moods || "[]");
     const parade: string[][] = JSON.parse(root.dataset.parade || "[]");
 
-    // 1. EST. 2026 다섯 번 누르기
+    // 1. 하단 푸터 아무 곳이나 다섯 번 누르기
     const est = document.querySelector<HTMLElement>("[data-egg-est]");
     let clicks: number[] = [];
     let last = -1;
@@ -348,17 +349,17 @@ const intro = USES.intro.map((p) => {
       img.alt = "";
       const bubble = document.createElement("div");
       bubble.className = "egg-bubble";
-      bubble.textContent = `${m.name} : ${m.label}`;
+      bubble.textContent = `${m.name} : ${m.line}`;
       el.append(bubble, img);
       document.body.append(el);
 
       img.decode().catch(() => {}).finally(() => {
         requestAnimationFrame(() => el.classList.add("up"));
-        setTimeout(() => el.classList.remove("up"), 2600);
+        setTimeout(() => el.classList.remove("up"), 3400);
         setTimeout(() => {
           el.remove();
           popping = false;
-        }, 3200);
+        }, 4000);
       });
     };
 
