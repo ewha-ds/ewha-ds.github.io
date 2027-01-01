@@ -3,6 +3,13 @@
 글·소식 아래 캐릭터 반응 버튼의 숫자를 저장합니다. Cloudflare 무료 요금제로 충분합니다.
 사이트 쪽 주소 설정은 `src/lib/reactions.ts` 한 줄이고, 비워두면 반응 버튼이 보이지 않습니다.
 
+## 현재 설치 상태
+
+- Cloudflare 계정: 학술국 공용 Gmail(dsbloom) 계정
+- 주소: https://ewhads-reactions.ewhads.workers.dev (workers.dev 하위 주소 `ewhads`)
+- D1 데이터베이스: `ewhads-reactions` (id는 `wrangler.toml`)
+- 코드를 고친 뒤에는 이 폴더에서 `npx wrangler login` 후 `npx wrangler deploy`
+
 ## 처음 설치 (한 번만)
 
 1. 학생회 공용 메일로 https://dash.cloudflare.com 에 가입합니다.

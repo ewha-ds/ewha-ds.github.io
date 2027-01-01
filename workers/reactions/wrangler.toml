@@ -6,5 +6,4 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "ewhads-reactions"
-# npx wrangler d1 create ewhads-reactions 실행 후 나오는 database_id 를 붙여넣으세요
-database_id = "REPLACE_WITH_DATABASE_ID"
+database_id = "fbb47f13-3ce5-42dc-a68d-464e766ac839"
