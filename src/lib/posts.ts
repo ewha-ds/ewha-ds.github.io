@@ -1,4 +1,4 @@
-// 글(posts)과 공지(notices) 모두 draft·date 규칙이 같아서 둘 다 받습니다.
+// 글(posts)과 소식(news) 모두 draft·date 규칙이 같아서 둘 다 받습니다.
 type Post = { data: { draft: boolean; date: Date } };
 
 /*

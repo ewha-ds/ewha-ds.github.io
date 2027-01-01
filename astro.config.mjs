@@ -12,6 +12,9 @@ export default defineConfig({
   // CMS 도입 시 글 폴더 구조를 평평하게 바꾸면서 바뀐 옛 주소를 새 주소로 연결
   redirects: {
     "/posts/tech/26_09/agentic-ai": "/posts/tech/agentic-ai",
+    // NOTICE → NEWS 이름 변경 (2027-01)
+    "/notice": "/news",
+    "/notice/[...id]": "/news/[...id]",
   },
 
   markdown: {

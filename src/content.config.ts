@@ -41,13 +41,13 @@ const posts = defineCollection({
   }),
 });
 
-// 공지 (NOTICE): 행사 소식·학과 사업 홍보 등. 글(posts)과 별도로 관리하며
+// 소식 (NEWS): 행사 소식·학과 사업 홍보 등. 글(posts)과 별도로 관리하며
 // 홈 FEATURED·다음에 읽을 글·RSS에는 섞이지 않습니다.
-// 필드를 바꿀 때는 .pages.yml 의 notice 컬렉션도 함께 수정하세요.
-const notices = defineCollection({
+// 필드를 바꿀 때는 .pages.yml 의 news 컬렉션도 함께 수정하세요.
+const news = defineCollection({
   loader: glob({
     pattern: "**/*.{md,mdx}",
-    base: "./src/content/notices",
+    base: "./src/content/news",
   }),
 
   schema: z.object({
@@ -56,10 +56,13 @@ const notices = defineCollection({
     // 한 줄 설명 (선택). 제목 아래·목록 카드·링크 공유 설명에 쓰임
     subtitle: z.string().optional(),
 
-    // 공지 종류. 이름(라벨)은 src/lib/notices.ts 에서 관리
+    // 소식 종류. 이름(라벨)은 src/lib/news.ts 에서 관리
     type: z.enum(["EVENT", "PROGRAM", "GENERAL"]),
 
     urlKey: z.string().optional(),
+
+    // 작성자 표기 (선택). 비우면 현재 학생회 영문 이름(src/data/council.json)
+    author: z.string().nullish(),
 
     date: z.coerce.date(),
 
@@ -68,6 +71,10 @@ const notices = defineCollection({
 
     // 포스터·대표 이미지 (선택)
     image: z.string().optional(),
+
+    // 카드뉴스 이미지 목록 (선택). 있으면 포스터 대신 옆으로 넘기는 슬라이드로 표시.
+    // CMS가 빈 목록이나 null로 저장할 수 있어 nullish 허용
+    cards: z.array(z.string()).nullish(),
 
     // 신청 폼 등 바깥 링크 (선택). CMS에서 빈 값으로 저장될 수 있어 "" 허용
     link: z.union([z.string().url(), z.literal("")]).optional(),
@@ -78,5 +85,5 @@ const notices = defineCollection({
 
 export const collections = {
   posts,
-  notices,
+  news,
 };

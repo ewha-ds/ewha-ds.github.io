@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import { isPublished } from "../../lib/posts";
+import NewsPage from "../../components/NewsPage.astro";
+
+// 공개 소식만 생성. 레이아웃은 components/NewsPage.astro
+export async function getStaticPaths() {
+  const newsItems = (await getCollection("news")).filter(isPublished);
+
+  return newsItems.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+
+<NewsPage entry={entry} />

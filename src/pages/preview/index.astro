@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { isPreviewOnly, isScheduled, previewStatus, formatDateTime } from "../../lib/posts";
-import { noticeTypeLabel } from "../../lib/notices";
+import { newsTypeLabel } from "../../lib/news";
 
 // 임시저장 글 목록. 사이트 메뉴에는 없고, 주소를 아는 사람만 들어옵니다.
 const drafts = (await getCollection("posts"))
@@ -11,19 +11,19 @@ const drafts = (await getCollection("posts"))
 /*
   CMS 미리보기 북마크(북마클릿).
   Pages CMS에서 글을 연 상태로 누르면, 현재 주소에 든 파일 경로
-  (src/content/posts/{카테고리}/{글}.md, src/content/notices/{공지}.md)를 읽어
+  (src/content/posts/{카테고리}/{글}.md, src/content/news/{소식}.md)를 읽어
   그 글의 미리보기를 새 탭으로 엽니다. 경로를 못 찾으면 이 목록을 엽니다.
   Pages CMS 주소 형식이 바뀌어 동작하지 않으면 아래 정규식을 고치세요.
 */
 const site = Astro.site?.origin ?? "https://ewha-ds.github.io";
 const bookmarklet =
   "javascript:(()=>{let u=location.href;for(let i=0;i<3;i++){try{u=decodeURIComponent(u)}catch(e){}}" +
-  "let p='/preview/',m=u.match(/src\\/content\\/notices\\/([^\\/?#]+)\\.md/);" +
-  "if(m)p+='notice/'+m[1]+'/';" +
+  "let p='/preview/',m=u.match(/src\\/content\\/news\\/([^\\/?#]+)\\.md/);" +
+  "if(m)p+='news/'+m[1]+'/';" +
   "else if(m=u.match(/src\\/content\\/posts\\/(tech|research|career)\\/([^\\/?#]+)\\.md/))p+=m[1]+'/'+m[2]+'/';" +
   `window.open('${site}'+p,'_blank')})()`;
 
-const draftNotices = (await getCollection("notices"))
+const draftNews = (await getCollection("news"))
   .filter(isPreviewOnly)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
@@ -104,7 +104,7 @@ const draftNotices = (await getCollection("notices"))
             (북마크바가 안 보이면 Chrome에서 Cmd+Shift+B / Ctrl+Shift+B)
             <br /><a class="bookmarklet" href={bookmarklet} onclick="event.preventDefault(); alert('클릭이 아니라 북마크바로 끌어다 놓으세요.');">EWHA DS 미리보기</a>
           </li>
-          <li>Pages CMS에서 글·공지를 저장하고 2~3분 뒤, 그 글이 열린 상태로 북마크를 누르면 미리보기가 새 탭으로 열립니다.</li>
+          <li>Pages CMS에서 글·소식를 저장하고 2~3분 뒤, 그 글이 열린 상태로 북마크를 누르면 미리보기가 새 탭으로 열립니다.</li>
         </ol>
       </div>
 
@@ -122,15 +122,15 @@ const draftNotices = (await getCollection("notices"))
         )
       }
 
-      <h2>공지</h2>
+      <h2>소식</h2>
       {
-        draftNotices.length === 0 ? (
-          <div class="empty">공개 전인 공지가 없습니다.</div>
+        draftNews.length === 0 ? (
+          <div class="empty">공개 전인 소식가 없습니다.</div>
         ) : (
-          draftNotices.map((notice) => (
-            <a class="item" href={`/preview/notice/${notice.id}/`}>
-              <div class="meta"><span class={isScheduled(notice) ? "tag scheduled" : "tag"}>{previewStatus(notice)}</span> NOTICE · {noticeTypeLabel(notice.data.type)} · {formatDateTime(notice.data.date)}</div>
-              <div class="title">{notice.data.title}</div>
+          draftNews.map((entry) => (
+            <a class="item" href={`/preview/news/${entry.id}/`}>
+              <div class="meta"><span class={isScheduled(entry) ? "tag scheduled" : "tag"}>{previewStatus(entry)}</span> NEWS · {newsTypeLabel(entry.data.type)} · {formatDateTime(entry.data.date)}</div>
+              <div class="title">{entry.data.title}</div>
             </a>
           ))
         )

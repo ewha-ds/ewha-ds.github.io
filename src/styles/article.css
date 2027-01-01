@@ -1,6 +1,6 @@
 /*
   글 상세 레이아웃 공통 스타일.
-  ArticlePage.astro (TECH·RESEARCH·CAREER 글)와 NoticePage.astro (공지)가 함께 씁니다.
+  ArticlePage.astro (TECH·RESEARCH·CAREER 글)와 NewsPage.astro (소식)가 함께 씁니다.
   :root 색상·* box-sizing·body·a 같은 기본 규칙은 각 컴포넌트의 <style>에 둡니다
   (전역으로 두면 본문 수식(KaTeX)·링크 모양이 바뀜).
   데스크톱 디자인은 확정. 모바일 조정은 @media (max-width: 900px) 안에서만 합니다.

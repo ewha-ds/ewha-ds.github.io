@@ -1,4 +1,4 @@
-// 오른쪽 목차(CONTENTS) 항목 만들기. 글(ArticlePage)과 공지(NoticePage)가 같이 씀.
+// 오른쪽 목차(CONTENTS) 항목 만들기. 글(ArticlePage)과 공지(NewsPage)가 같이 씀.
 //
 // 규칙
 // 1. 큰 제목 단계(#, ##)를 목차로. ##가 없는 글은 글에서 가장 큰 제목 단계를 사용.

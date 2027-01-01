@@ -1,6 +1,6 @@
 ---
 interface Props {
-  active?: "TECH" | "RESEARCH" | "CAREER" | "NOTICE";
+  active?: "TECH" | "RESEARCH" | "CAREER" | "NEWS";
 }
 
 const { active } = Astro.props;
@@ -32,10 +32,10 @@ const { active } = Astro.props;
     </a>
 
     <a
-      href="/notice"
-      class={active === "NOTICE" ? "active" : ""}
+      href="/news"
+      class={active === "NEWS" ? "active" : ""}
     >
-      NOTICE
+      NEWS
     </a>
 
     <a href="/#about">
@@ -84,11 +84,11 @@ const { active } = Astro.props;
     </a>
 
     <a
-      href="/notice"
-      class={active === "NOTICE" ? "active" : ""}
+      href="/news"
+      class={active === "NEWS" ? "active" : ""}
     >
       <span>04</span>
-      NOTICE
+      NEWS
     </a>
 
     <a href="/#about">

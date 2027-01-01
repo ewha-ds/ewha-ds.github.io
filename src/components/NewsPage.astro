@@ -7,25 +7,28 @@ import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import SEO from "./SEO.astro";
 import ViewCount from "./ViewCount.astro";
+import CardCarousel from "./CardCarousel.astro";
 import "../styles/article.css";
 import { titleSize } from "../lib/title";
 import { isPublished } from "../lib/posts";
-import { noticeTypeLabel, sortNotices } from "../lib/notices";
+import { newsTypeLabel, sortNews } from "../lib/news";
 
 /*
-  공지 상세. 글(ArticlePage)과 같은 레이아웃·스타일(src/styles/article.css)을 씁니다.
-  /notice/[...id] (공개) 와 /preview/notice/[...id] (미리보기) 가 함께 씁니다.
+  소식 상세. 글(ArticlePage)과 같은 레이아웃·스타일(src/styles/article.css)을 씁니다.
+  /news/[...id] (공개) 와 /preview/news/[...id] (미리보기) 가 함께 씁니다.
 */
 interface Props {
-  notice: CollectionEntry<"notices">;
-  /** 미리보기일 때 상단 띠에 표시할 문구. 없으면 공개 공지 */
+  entry: CollectionEntry<"news">;
+  /** 미리보기일 때 상단 띠에 표시할 문구. 없으면 공개 소식 */
   preview?: string;
 }
 
-const { notice, preview } = Astro.props;
-const { Content, headings } = await render(notice);
-const { title, subtitle, type, date, image, link } = notice.data;
-const typeLabel = noticeTypeLabel(type);
+const { entry, preview } = Astro.props;
+const { Content, headings } = await render(entry);
+const { title, subtitle, type, date, image, link } = entry.data;
+// 카드뉴스: 빈 칸은 빼고, 있으면 포스터 대신 슬라이드로 표시
+const cards = (entry.data.cards ?? []).filter((c) => c && c.trim());
+const typeLabel = newsTypeLabel(type);
 
 const formattedDate = date
   .toLocaleDateString("en-US", { month: "long", day: "2-digit", year: "numeric" })
@@ -37,7 +40,7 @@ const shortDate = (d: Date) =>
 // 검색·공유용 설명: 한 줄 설명이 없으면 본문 앞부분
 const description =
   subtitle ??
-  ((notice.body ?? "")
+  ((entry.body ?? "")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[#>*_`~|-]/g, "")
@@ -48,10 +51,10 @@ const description =
 // 목차: 글과 같은 규칙 (src/lib/toc.ts)
 const tocItems = buildToc(headings);
 
-// 글 끝 "다른 공지": 고정·최신순 3개
-const otherNotices = (await getCollection("notices"))
-  .filter((n) => isPublished(n) && n.id !== notice.id)
-  .sort(sortNotices)
+// 글 끝 "다른 소식": 고정·최신순 3개
+const otherNews = (await getCollection("news"))
+  .filter((n) => isPublished(n) && n.id !== entry.id)
+  .sort(sortNews)
   .slice(0, 3);
 ---
 
@@ -64,7 +67,7 @@ const otherNotices = (await getCollection("notices"))
     <SEO
       title={`${title} | EWHA DS`}
       description={description}
-      image={image ?? "/default-og.png"}
+      image={image ?? cards[0] ?? "/default-og.png"}
       type="article"
       publishedTime={date}
     />
@@ -102,7 +105,7 @@ const otherNotices = (await getCollection("notices"))
           sans-serif;
       }
 
-      /* 공지 전용: 포스터, 신청 버튼 */
+      /* 소식 전용: 포스터, 신청 버튼 */
       .poster {
         max-width: 560px;
         margin-top: 0;
@@ -110,7 +113,7 @@ const otherNotices = (await getCollection("notices"))
         border: 1px solid var(--line);
       }
 
-      .notice-link {
+      .news-link {
         display: inline-flex;
         align-items: center;
         gap: 10px;
@@ -130,7 +133,7 @@ const otherNotices = (await getCollection("notices"))
         transition: background 160ms ease;
       }
 
-      .notice-link:hover {
+      .news-link:hover {
         background: var(--green-dark);
       }
 
@@ -144,7 +147,7 @@ const otherNotices = (await getCollection("notices"))
           max-width: 100%;
         }
 
-        .notice-link {
+        .news-link {
           display: flex;
           justify-content: center;
           margin-bottom: 36px;
@@ -157,12 +160,12 @@ const otherNotices = (await getCollection("notices"))
     {preview && <div class="preview-banner">미리보기 · {preview}</div>}
 
     <main class="page">
-      <Header active="NOTICE" />
+      <Header active="NEWS" />
 
       <article>
         <header class="article-hero">
           <div class="article-topline">
-            <span>NOTICE · {typeLabel}</span>
+            <span>NEWS · {typeLabel}</span>
             <span>EWHA DS</span>
           </div>
 
@@ -175,7 +178,7 @@ const otherNotices = (await getCollection("notices"))
           <div class="article-meta">
             <div>
               <span>POSTED BY </span>
-              <strong>{councilNameEn}</strong>
+              <strong>{entry.data.author?.trim() || councilNameEn}</strong>
             </div>
 
             <div>
@@ -222,11 +225,17 @@ const otherNotices = (await getCollection("notices"))
           </aside>
 
           <div class="article-content">
-            {image && <img class="poster" src={image} alt={`${title} 포스터`} />}
+            {
+              cards.length > 0 ? (
+                <CardCarousel images={cards} title={title} />
+              ) : (
+                image && <img class="poster" src={image} alt={`${title} 포스터`} />
+              )
+            }
 
             {
               link && (
-                <a class="notice-link" href={link} target="_blank" rel="noopener noreferrer">
+                <a class="news-link" href={link} target="_blank" rel="noopener noreferrer">
                   신청 · 바로가기 ↗
                 </a>
               )
@@ -255,15 +264,15 @@ const otherNotices = (await getCollection("notices"))
         </div>
 
         {
-          otherNotices.length > 0 && (
+          otherNews.length > 0 && (
             <section class="next-reads">
-              <div class="next-label">MORE NOTICE · 다른 공지</div>
+              <div class="next-label">MORE NEWS · 다른 소식</div>
 
               <div class="next-grid">
-                {otherNotices.map((n) => (
-                  <a class="next-card" href={`/notice/${n.id}/`}>
+                {otherNews.map((n) => (
+                  <a class="next-card" href={`/news/${n.id}/`}>
                     <div class="next-meta">
-                      <span>{noticeTypeLabel(n.data.type)}</span>
+                      <span>{newsTypeLabel(n.data.type)}</span>
                       <span>{shortDate(n.data.date)}</span>
                     </div>
 
@@ -278,7 +287,7 @@ const otherNotices = (await getCollection("notices"))
         }
 
         <div class="article-end">
-          <a href="/notice" class="back">← BACK TO NOTICE</a>
+          <a href="/news" class="back">← BACK TO NEWS</a>
         </div>
       </article>
 

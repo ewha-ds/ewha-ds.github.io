@@ -1,20 +1,20 @@
 ---
 import { getCollection } from "astro:content";
 import { isPublished } from "../../lib/posts";
-import { NOTICE_TYPES, noticeTypeLabel, sortNotices } from "../../lib/notices";
+import { NEWS_TYPES, newsTypeLabel, sortNews } from "../../lib/news";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import SEO from "../../components/SEO.astro";
 
-// 구조·스타일은 tech.astro 등 카테고리 페이지와 같습니다. 고정 공지가 먼저, 그다음 최신순.
-const notices = (await getCollection("notices"))
+// 구조·스타일은 tech.astro 등 카테고리 페이지와 같습니다. 고정 소식가 먼저, 그다음 최신순.
+const newsItems = (await getCollection("news"))
   .filter(isPublished)
-  .sort(sortNotices);
+  .sort(sortNews);
 
-const latest = notices[0];
+const latest = newsItems[0];
 
 // 글이 있는 종류만 필터 버튼으로 표시
-const usedTypes = NOTICE_TYPES.filter((t) => notices.some((n) => n.data.type === t.key));
+const usedTypes = NEWS_TYPES.filter((t) => newsItems.some((n) => n.data.type === t.key));
 
 const shortDate = (d: Date) => d.toLocaleDateString("en-US");
 ---
@@ -24,7 +24,7 @@ const shortDate = (d: Date) => d.toLocaleDateString("en-US");
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <SEO
-      title="Notice | EWHA DS"
+      title="News | EWHA DS"
       description="데이터사이언스전공 행사 소식과 학과 사업, 학생회 공지를 전합니다."
       image="/default-og.png"
     />
@@ -380,12 +380,12 @@ const shortDate = (d: Date) => d.toLocaleDateString("en-US");
 
   <body>
     <main class="page">
-      <Header active="NOTICE" />
+      <Header active="NEWS" />
 
       <section class="hero">
-        <div class="kicker">EWHA DS · NOTICE</div>
+        <div class="kicker">EWHA DS · NEWS</div>
 
-        <h1 class="title">NOTICE</h1>
+        <h1 class="title">NEWS</h1>
 
         <p class="desc">
           데이터사이언스전공 행사 소식과 학과 사업, 학생회 공지를 전합니다.
@@ -395,9 +395,9 @@ const shortDate = (d: Date) => d.toLocaleDateString("en-US");
       {
         latest && (
           <section class="latest">
-            <div class="section-label">{latest.data.pinned ? "PINNED NOTICE" : "LATEST NOTICE"}</div>
+            <div class="section-label">{latest.data.pinned ? "PINNED NEWS" : "LATEST NEWS"}</div>
 
-            <a href={`/notice/${latest.id}/`} class="latest-card">
+            <a href={`/news/${latest.id}/`} class="latest-card">
               <div>
                 <h2 class="latest-title">{latest.data.title}</h2>
 
@@ -405,7 +405,7 @@ const shortDate = (d: Date) => d.toLocaleDateString("en-US");
               </div>
 
               <div class="latest-meta">
-                {noticeTypeLabel(latest.data.type)} · {shortDate(latest.data.date)}
+                {newsTypeLabel(latest.data.type)} · {shortDate(latest.data.date)}
               </div>
             </a>
           </section>
@@ -413,11 +413,11 @@ const shortDate = (d: Date) => d.toLocaleDateString("en-US");
       }
 
       <section class="archive">
-        <div class="section-label">ALL NOTICES</div>
+        <div class="section-label">ALL NEWS</div>
 
         {
           usedTypes.length > 1 && (
-            <div class="filters" role="group" aria-label="공지 종류">
+            <div class="filters" role="group" aria-label="소식 종류">
               <button class="filter" type="button" data-filter="ALL" aria-pressed="true">
                 전체
               </button>
@@ -431,33 +431,33 @@ const shortDate = (d: Date) => d.toLocaleDateString("en-US");
         }
 
         {
-          notices.length > 0 ? (
+          newsItems.length > 0 ? (
             <div class="archive-grid">
-              {notices.map((notice) => (
-                <a href={`/notice/${notice.id}/`} class="post-card" data-type={notice.data.type}>
+              {newsItems.map((entry) => (
+                <a href={`/news/${entry.id}/`} class="post-card" data-type={entry.data.type}>
                   <div>
                     <div class="card-label">
-                      {notice.data.pinned && <span class="pin">PINNED</span>}
-                      <span>{noticeTypeLabel(notice.data.type)}</span>
+                      {entry.data.pinned && <span class="pin">PINNED</span>}
+                      <span>{newsTypeLabel(entry.data.type)}</span>
                     </div>
 
-                    <h3 class="post-title">{notice.data.title}</h3>
+                    <h3 class="post-title">{entry.data.title}</h3>
 
-                    {notice.data.subtitle && <div class="post-subtitle">{notice.data.subtitle}</div>}
+                    {entry.data.subtitle && <div class="post-subtitle">{entry.data.subtitle}</div>}
                   </div>
 
                   <div class="post-meta">
-                    {shortDate(notice.data.date)}
+                    {shortDate(entry.data.date)}
                   </div>
                 </a>
               ))}
             </div>
           ) : (
-            <div class="empty">아직 등록된 공지가 없습니다.</div>
+            <div class="empty">아직 등록된 소식가 없습니다.</div>
           )
         }
 
-        <div class="empty filter-empty" hidden>이 종류의 공지가 아직 없습니다.</div>
+        <div class="empty filter-empty" hidden>이 종류의 소식가 아직 없습니다.</div>
       </section>
 
       <Footer />
