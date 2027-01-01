@@ -56,10 +56,156 @@ const intro = USES.intro.map((p) => {
     transform: translateY(-12px);
   }
 
-  .egg-pop img {
-    width: 180px;
-    height: 180px;
-    object-fit: contain;
+  /* 캐릭터 그림 크기는 스크립트가 원본 비율대로 정함 (sizeFor) */
+  .egg-fig {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .egg-fig img {
+    display: block;
+    transform-origin: 50% 100%;
+    animation-delay: 420ms;
+    animation-fill-mode: both;
+  }
+
+  /* 표정별 움직임 (characters.ts 의 fx) */
+  .fx-hop { animation: fx-hop 0.9s ease-in-out infinite; }
+  .fx-tilt { animation: fx-tilt 1.8s ease-in-out infinite; }
+  .fx-sway { animation: fx-sway 0.8s ease-in-out infinite alternate; }
+  .fx-jolt { animation: fx-jolt 1.6s ease-out infinite; }
+  .fx-beat { animation: fx-beat 1s ease-in-out infinite; }
+  .fx-breathe { animation: fx-breathe 1.8s ease-in-out infinite alternate; }
+  .fx-chew { animation: fx-chew 0.32s ease-in-out infinite alternate; }
+  .fx-offer { animation: fx-offer 0.9s ease-in-out infinite alternate; }
+  .fx-squish { animation: fx-squish 1.2s ease-in-out infinite; }
+  .fx-tremble { animation: fx-tremble 0.12s linear infinite alternate; }
+  .fx-nod { animation: fx-nod 1.2s ease-in-out infinite; }
+  .fx-pop { animation: fx-pop 1.4s ease-out infinite; }
+  .fx-tiltq { animation: fx-tiltq 1.3s ease-in-out infinite alternate; }
+  .fx-droop { animation: fx-droop 2.2s ease-in-out infinite alternate; }
+  .fx-shake { animation: fx-shake 0.16s linear infinite alternate; }
+  .fx-glow { animation: fx-glow 0.9s ease-in-out infinite alternate; }
+  .fx-flicker { animation: fx-flicker 1.8s linear infinite; }
+  .fx-bow { animation: fx-bow 1.4s ease-in-out infinite; }
+
+  @keyframes fx-hop {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    12% { transform: translateY(0) scale(1.06, 0.94); }
+    40% { transform: translateY(-20px) scale(0.97, 1.04); }
+    70% { transform: translateY(0) scale(1.05, 0.95); }
+  }
+  @keyframes fx-tilt {
+    0%, 100% { transform: rotate(0); }
+    25%, 60% { transform: rotate(-9deg); }
+  }
+  @keyframes fx-sway {
+    from { transform: rotate(-7deg); }
+    to { transform: rotate(7deg); }
+  }
+  @keyframes fx-jolt {
+    0% { transform: translateY(0) scale(1); }
+    10% { transform: translateY(-22px) scale(1.08); }
+    22% { transform: translateY(0) scale(0.97, 1.03); }
+    28%, 36% { transform: translateX(-3px); }
+    32%, 40% { transform: translateX(3px); }
+    46%, 100% { transform: translateX(0); }
+  }
+  @keyframes fx-beat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.1); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.06); }
+  }
+  @keyframes fx-breathe {
+    from { transform: scale(1, 1); }
+    to { transform: scale(1.04, 0.95); }
+  }
+  @keyframes fx-chew {
+    from { transform: scale(1, 1); }
+    to { transform: scale(1.04, 0.93); }
+  }
+  @keyframes fx-offer {
+    from { transform: translateX(0) rotate(0); }
+    to { transform: translateX(-12px) rotate(-5deg); }
+  }
+  @keyframes fx-squish {
+    0%, 100% { transform: scale(1, 1); }
+    25% { transform: scale(1.16, 0.84); }
+    45% { transform: scale(0.92, 1.08); }
+    65% { transform: scale(1.05, 0.95); }
+    80% { transform: scale(1, 1); }
+  }
+  @keyframes fx-tremble {
+    from { transform: translateX(-1.5px); }
+    to { transform: translateX(1.5px); }
+  }
+  @keyframes fx-nod {
+    0%, 60%, 100% { transform: rotate(0); }
+    20% { transform: rotate(4deg); }
+    40% { transform: rotate(-2deg); }
+  }
+  @keyframes fx-pop {
+    0% { transform: scale(1); }
+    12% { transform: scale(1.16) translateY(-8px); }
+    28% { transform: scale(0.96); }
+    40%, 100% { transform: scale(1); }
+  }
+  @keyframes fx-tiltq {
+    from { transform: rotate(-11deg); }
+    to { transform: rotate(11deg); }
+  }
+  @keyframes fx-droop {
+    from { transform: rotate(0) translateY(0); }
+    to { transform: rotate(9deg) translateY(4px); }
+  }
+  @keyframes fx-shake {
+    from { transform: translateX(-3px) rotate(-2deg); }
+    to { transform: translateX(3px) rotate(2deg); }
+  }
+  @keyframes fx-glow {
+    from { filter: drop-shadow(0 0 0 rgba(255, 221, 110, 0)); }
+    to { filter: drop-shadow(0 0 16px rgba(255, 214, 90, 0.95)); }
+  }
+  @keyframes fx-flicker {
+    0%, 100% { filter: brightness(1); }
+    8% { filter: brightness(0.55); }
+    12% { filter: brightness(1.05); }
+    20% { filter: brightness(0.5); }
+    24%, 70% { filter: brightness(1); }
+    74% { filter: brightness(0.6); }
+  }
+  @keyframes fx-bow {
+    0%, 100% { transform: rotate(0) translateY(0); }
+    35%, 55% { transform: rotate(-12deg) translateY(4px); }
+  }
+
+  /* 주변에 떠오르는 장식 (characters.ts 의 bits) */
+  .egg-bit {
+    position: absolute;
+    bottom: 55%;
+
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 0 4px #fff, 0 0 2px #fff;
+
+    opacity: 0;
+    animation: egg-bit 1.8s ease-out infinite;
+  }
+
+  @keyframes egg-bit {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.6) rotate(0); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), -70px) scale(1.1) rotate(var(--rot)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .egg-fig img,
+    .egg-bit { animation: none !important; }
+    .egg-bit { display: none; }
   }
 
   /* 말풍선: 파스텔 하늘·분홍 그라데이션, 유리알 광택, 은은한 빛 테두리, 별·하트 장식 (몽글몽글한 느낌), 통통 튀며 등장 */
@@ -269,6 +415,16 @@ const intro = USES.intro.map((p) => {
     letter-spacing: 0.14em;
   }
 
+  /* 100점마다 점수 깜빡임 */
+  .egg-game-stat .flash {
+    animation: egg-flash 0.8s steps(2, jump-none) 1;
+  }
+
+  @keyframes egg-flash {
+    0%, 50% { opacity: 0; }
+    25%, 75%, 100% { opacity: 1; }
+  }
+
   .egg-game-stat {
     font-size: 14px;
     font-weight: 800;
@@ -399,10 +555,6 @@ const intro = USES.intro.map((p) => {
       right: 12px;
     }
 
-    .egg-pop img {
-      width: 130px;
-      height: 130px;
-    }
 
     .egg-parade img {
       width: 64px;
@@ -415,7 +567,29 @@ const intro = USES.intro.map((p) => {
   const root = document.getElementById("easter-eggs");
 
   if (root) {
-    type Mood = { src: string; character: string; name: string; label: string; line: string };
+    type Mood = { src: string; character: string; name: string; label: string; line: string; fx: string; bits: string };
+
+    // 장식 글자와 색
+    const BITS: Record<string, { chars: string[]; colors: string[] }> = {
+      notes: { chars: ["♪", "♫", "♪"], colors: ["#7f8cff", "#ff8fcb", "#5bbf95"] },
+      hearts: { chars: ["♥", "♡", "♥"], colors: ["#ff7fb8", "#ffa3cf", "#ff6fa8"] },
+      zzz: { chars: ["z", "Z", "z"], colors: ["#8a96d8", "#a3aee6", "#7482cc"] },
+      sparkles: { chars: ["✦", "✧", "✦"], colors: ["#ffc93c", "#9fb8ff", "#ffb3dd"] },
+      question: { chars: ["?", "?"], colors: ["#7f8cff", "#a3aee6"] },
+      exclaim: { chars: ["!", "!"], colors: ["#ff7a59", "#ffb03a"] },
+      confetti: { chars: ["✦", "●", "■", "▲", "●"], colors: ["#ffc93c", "#7f8cff", "#ff8fcb", "#5bbf95", "#ff9a5c"] },
+    };
+
+    // 캐릭터 크기: 시트에서 자른 원본 크기를 살리되, 큰 건 조금 줄이고 작은 건 조금 키워 고르게
+    const sizeFor = (w: number, h: number) => {
+      const mobile = window.matchMedia("(max-width: 900px)").matches;
+      const base = mobile ? 0.6 : 0.8;
+      const maxH = mobile ? 120 : 160;
+      const maxW = mobile ? 140 : 190;
+      let k = base * Math.sqrt(165 / Math.sqrt(w * h));
+      k = Math.min(k, maxH / h, maxW / w);
+      return { w: Math.round(w * k), h: Math.round(h * k) };
+    };
     const moods: Mood[] = JSON.parse(root.dataset.moods || "[]");
     const parade: string[][] = JSON.parse(root.dataset.parade || "[]");
 
@@ -440,6 +614,9 @@ const intro = USES.intro.map((p) => {
       const img = new Image();
       img.src = m.src;
       img.alt = "";
+      const fig = document.createElement("div");
+      fig.className = "egg-fig";
+      fig.append(img);
       const bubble = document.createElement("div");
       bubble.className = "egg-bubble";
       bubble.dataset.c = m.character;
@@ -448,10 +625,31 @@ const intro = USES.intro.map((p) => {
       const heart = document.createElement("i");
       heart.textContent = "♡";
       bubble.append(who, m.line, heart);
-      el.append(bubble, img);
+      el.append(bubble, fig);
       document.body.append(el);
 
       img.decode().catch(() => {}).finally(() => {
+        if (img.naturalWidth) {
+          const z = sizeFor(img.naturalWidth, img.naturalHeight);
+          img.width = z.w;
+          img.height = z.h;
+        }
+        if (m.fx) img.classList.add(`fx-${m.fx}`);
+        const set = BITS[m.bits];
+        if (set) {
+          set.chars.forEach((ch, n) => {
+            const b = document.createElement("span");
+            b.className = "egg-bit";
+            b.textContent = ch;
+            b.style.color = set.colors[n % set.colors.length];
+            b.style.left = `${15 + ((n * 37) % 70)}%`;
+            b.style.fontSize = `${14 + ((n * 5) % 10)}px`;
+            b.style.setProperty("--dx", `${(n % 2 ? 1 : -1) * (8 + n * 6)}px`);
+            b.style.setProperty("--rot", `${(n % 2 ? 1 : -1) * 25}deg`);
+            b.style.animationDelay = `${500 + n * 330}ms`;
+            fig.append(b);
+          });
+        }
         requestAnimationFrame(() => el.classList.add("up"));
         setTimeout(() => el.classList.remove("up"), 3400);
         setTimeout(() => {
@@ -517,7 +715,7 @@ const intro = USES.intro.map((p) => {
     let holdTimer = 0;
     let held = false;
 
-    const BEST_KEY = "ewhads-run-best";
+    const BEST_KEY = "ewhads-run-best-v2"; // 점수 계산이 바뀌어 v2 (예전 기록과 단위가 다름)
     const getBest = () => {
       try {
         return Number(localStorage.getItem(BEST_KEY)) || 0;
@@ -553,6 +751,7 @@ const intro = USES.intro.map((p) => {
         stop();
         overlay.remove();
         window.removeEventListener("keydown", onKey);
+        window.removeEventListener("keyup", onKeyUp);
       };
       overlay.addEventListener("click", (e) => {
         if (e.target === overlay) close();
@@ -571,6 +770,8 @@ const intro = USES.intro.map((p) => {
       const WORDS = ["BUG", "NaN", "404", "p > 0.05", "OOM", "DEADLINE", "NULL", "OVERFIT"];
 
       let jump = () => {};
+      let release = () => {};
+      let dropNow = (_on: boolean) => {};
       let phase: "menu" | "play" | "over" = "menu";
 
       const play = () => {
@@ -579,7 +780,7 @@ const intro = USES.intro.map((p) => {
         const runner = moods[Math.floor(Math.random() * moods.length)];
 
         box.innerHTML =
-          head(`<span data-score>0</span> · 최고 ${getBest()}`) +
+          head(`<span data-score>00000</span> · 최고 ${getBest()}`) +
           `<canvas class="egg-canvas" aria-label="게임 화면"></canvas>` +
           `<p class="egg-game-msg">오늘의 러너 ${runner.name} : ${runner.label} · 스페이스바나 화면을 눌러 점프</p>`;
         bindClose();
@@ -597,6 +798,7 @@ const intro = USES.intro.map((p) => {
         const img = new Image();
         img.src = runner.src;
         // 그릴 크기 (비율 유지). 이미지가 뜬 뒤 계산
+        const SIZE = 60;
         let dw = 56;
         let dh = 56;
         const fit = () => {
@@ -605,43 +807,119 @@ const intro = USES.intro.map((p) => {
           dh = img.naturalHeight * k;
         };
 
+        /*
+          규칙은 크롬 공룡 게임(Chromium 오픈소스 offline.js)의 구조를 따름.
+          거리·속도 단위는 "60fps 기준 한 프레임에 몇 px"이고, 이 화면이 공룡 게임보다 커서 길이는 S배.
+          - 속도: 6에서 시작해 프레임마다 0.001씩 올라 최대 13
+          - 장애물 간격: 장애물 너비 × 속도 + 최소 간격 × 0.6 ~ 그 1.5배 사이 무작위
+          - 같은 종류 장애물은 최대 2번 연속
+          - 바닥 장애물은 속도가 오르면 2~3개 묶음으로, 나는 장애물은 속도 8.5부터 세 가지 높이로
+          - 점프: 속도가 빠를수록 살짝 더 세게. 키를 짧게 누르면 낮게, 길게 누르면 높게. ↓ 키로 빨리 내려오기
+        */
+        const S = 1.3;
+        const FRAME = 1000 / 60;
         const GROUND = H - 28;
-        const SIZE = 60;
-        const p = { x: 48, y: GROUND - SIZE, vy: 0 };
-        const GRAV = 0.0026;
-        const JUMP = -0.86;
-        let obstacles: { x: number; w: number; h: number; text: string; fly: boolean }[] = [];
-        let speed = 0.42;
-        let dist = 0;
-        let nextGap = 300; // 첫 장애물까지 거리
-        let last = 0;
-        let t0 = 0;
+        const GRAVITY = 0.6 * S;
+        const DROP_VELOCITY = -5 * S;
+        const MIN_RISE = 30 * S;
+        const MAX_RISE = 63 * S;
+        const START_SPEED = 6;
+        const MAX_SPEED = 13;
+        const ACCELERATION = 0.001;
+        const CLEAR_TIME = 1500; // 시작 후 첫 장애물까지 (ms)
 
+        type Kind = "small" | "large" | "fly";
+        const KINDS: Record<Kind, { h: number; minGap: number; multipleSpeed: number; minSpeed: number }> = {
+          small: { h: 30, minGap: 120, multipleSpeed: 4, minSpeed: 0 },
+          large: { h: 42, minGap: 120, multipleSpeed: 7, minSpeed: 0 },
+          fly: { h: 24, minGap: 150, multipleSpeed: 999, minSpeed: 8.5 },
+        };
+        // 나는 장애물 높이 (땅에서 장애물 아랫면까지): 낮음·중간은 점프, 높음은 그냥 지나가면 됨
+        const FLY_LIFT = [8, 34, 66];
+
+        type Tag = { dx: number; w: number; text: string };
+        type Obstacle = { kind: Kind; x: number; w: number; h: number; lift: number; tags: Tag[]; gap: number };
+        let obstacles: Obstacle[] = [];
+        const history: Kind[] = [];
+
+        const p = { y: GROUND - SIZE, vy: 0, jumping: false, reachedMin: false, released: false, drop: false };
+        let speed = START_SPEED;
+        let dist = 0;
+        let elapsed = 0;
+        let last = 0;
+        let nextFlash = 100;
+
+        const endJump = () => {
+          if (p.reachedMin && p.vy < DROP_VELOCITY) p.vy = DROP_VELOCITY;
+        };
         jump = () => {
+          if (phase !== "play" || p.jumping) return;
+          p.jumping = true;
+          p.reachedMin = false;
+          p.released = false;
+          p.drop = false;
+          p.vy = (-10 - speed / 10) * S;
+        };
+        release = () => {
+          p.released = true;
+          if (p.jumping) endJump();
+        };
+        dropNow = (on: boolean) => {
           if (phase !== "play") return;
-          if (p.y >= GROUND - SIZE - 0.5) p.vy = JUMP;
+          p.drop = on && p.jumping;
+          if (p.drop) p.vy = Math.max(p.vy, 1 * S);
         };
         canvas.addEventListener("pointerdown", (e) => {
           e.preventDefault();
           jump();
         });
+        canvas.addEventListener("pointerup", () => release());
+        canvas.addEventListener("pointercancel", () => release());
 
         ctx.font = "800 12px Pretendard, -apple-system, sans-serif";
+        const tagW = (text: string, pad: number) => Math.max(30, ctx.measureText(text).width + pad);
+        const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+        const SHORT = WORDS.filter((w) => w.length <= 4);
 
         const spawn = () => {
-          const text = WORDS[Math.floor(Math.random() * WORDS.length)];
-          const w = Math.max(34, ctx.measureText(text).width + 20);
-          const fly = dist > 800 && Math.random() < 0.3;
-          obstacles.push({ x: W + 10, w, h: fly ? 24 : 26 + Math.random() * 14, text, fly });
-          // 가끔 바닥 장애물 두 개가 붙어서 나옴 (더 멀리 뛰어야 함)
-          if (!fly && dist > 800 && Math.random() < 0.2) {
-            const t2 = WORDS[Math.floor(Math.random() * WORDS.length)];
-            const w2 = Math.max(34, ctx.measureText(t2).width + 20);
-            obstacles.push({ x: W + 14 + w, w: w2, h: 26 + Math.random() * 14, text: t2, fly: false });
-            return w + w2 + 4; // 다음 장애물은 그만큼 더 뒤에
+          // 같은 종류가 2번 연속이면 다른 종류, 속도가 모자라면 못 나오는 종류는 제외
+          const options = (Object.keys(KINDS) as Kind[]).filter((k) => {
+            if (speed < KINDS[k].minSpeed) return false;
+            return !(history.length >= 2 && history.every((h) => h === k));
+          });
+          const kind = pick(options);
+          const def = KINDS[kind];
+          history.push(kind);
+          if (history.length > 2) history.shift();
+
+          // 묶음 크기: 속도가 multipleSpeed 를 넘으면 1~3개
+          const count = speed > def.multipleSpeed ? 1 + Math.floor(Math.random() * 3) : 1;
+          const tags: Tag[] = [];
+          let w = 0;
+          if (count === 1) {
+            const text = pick(WORDS);
+            const tw = tagW(text, 20);
+            tags.push({ dx: 0, w: tw, text });
+            w = tw;
+          } else {
+            // 묶음은 짧은 단어만, 전체 너비는 공룡 게임의 큰 선인장 3개 정도까지
+            for (let n = 0; n < count; n++) {
+              const text = pick(SHORT);
+              const tw = tagW(text, 12);
+              if (n > 0 && w + 2 + tw > 110) break;
+              tags.push({ dx: n === 0 ? 0 : w + 2, w: tw, text });
+              w = n === 0 ? tw : w + 2 + tw;
+            }
           }
-          return 0;
+          const lift = kind === "fly" ? pick(FLY_LIFT) : 0;
+          const h = kind === "large" ? def.h + Math.random() * 8 : def.h;
+          // 간격 = 너비 × 속도 + 최소 간격 × 0.6, 최대 그 1.5배 (길이는 S배)
+          const minGap = Math.round((w / S) * speed + def.minGap * 0.6) * S;
+          const gap = minGap + Math.random() * minGap * 0.5;
+          obstacles.push({ kind, x: W + 10, w, h, lift, tags, gap });
         };
+
+        const obstacleTop = (o: Obstacle) => GROUND - o.lift - o.h;
 
         const draw = () => {
           ctx.clearRect(0, 0, W, H);
@@ -662,60 +940,80 @@ const intro = USES.intro.map((p) => {
           ctx.lineTo(W, GROUND + 0.5);
           ctx.stroke();
           // 장애물
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
           for (const o of obstacles) {
-            const y = o.fly ? GROUND - SIZE - 22 : GROUND - o.h;
-            ctx.fillStyle = "#00664f";
-            ctx.beginPath();
-            ctx.roundRect(o.x, y, o.w, o.h, 6);
-            ctx.fill();
-            ctx.fillStyle = "#fff";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(o.text, o.x + o.w / 2, y + o.h / 2 + 1);
+            const y = obstacleTop(o);
+            for (const t of o.tags) {
+              ctx.fillStyle = o.kind === "fly" ? "#4f59c0" : "#00664f";
+              ctx.beginPath();
+              ctx.roundRect(o.x + t.dx, y, t.w, o.h, 6);
+              ctx.fill();
+              ctx.fillStyle = "#fff";
+              ctx.fillText(t.text, o.x + t.dx + t.w / 2, y + o.h / 2 + 1);
+            }
           }
           // 러너 (달릴 때 살짝 흔들림)
-          const bob = p.y >= GROUND - SIZE - 0.5 ? Math.sin(dist / 18) * 2 : 0;
-          // 원래 비율 유지: SIZE 상자 안에 맞추고 바닥·가운데 정렬
+          const bob = p.jumping ? 0 : Math.sin(dist / 18) * 2;
           if (img.complete && img.naturalWidth) {
-            ctx.drawImage(img, p.x + (SIZE - dw) / 2, p.y + bob + (SIZE - dh), dw, dh);
+            ctx.drawImage(img, 48 + (SIZE - dw) / 2, p.y + bob + (SIZE - dh), dw, dh);
           }
         };
 
-        const hit = () =>
-          obstacles.some((o) => {
-            const oy = o.fly ? GROUND - SIZE - 22 : GROUND - o.h;
-            const px = p.x + (SIZE - dw) / 2 + dw * 0.18, py = p.y + (SIZE - dh) + dh * 0.15, pw = dw * 0.64, ph = dh * 0.8;
+        const hit = () => {
+          const px = 48 + (SIZE - dw) / 2 + dw * 0.18;
+          const py = p.y + (SIZE - dh) + dh * 0.15;
+          const pw = dw * 0.64;
+          const ph = dh * 0.8;
+          return obstacles.some((o) => {
+            const oy = obstacleTop(o);
             return px < o.x + o.w - 3 && px + pw > o.x + 3 && py < oy + o.h - 2 && py + ph > oy + 2;
           });
+        };
 
         const loop = (now: number) => {
           if (!running) return;
-          if (!last) {
-            last = now;
-            t0 = now;
-          }
-          const dt = Math.min(now - last, 34);
+          if (!last) last = now;
+          const dtMs = Math.min(now - last, 34);
           last = now;
+          const f = dtMs / FRAME; // 60fps 기준 프레임 수
+          elapsed += dtMs;
 
-          // 1초마다 조금씩 빨라져 약 40초 뒤 최고 속도 (처음의 약 2.4배)
-          speed = 0.42 + Math.min(((now - t0) / 1000) * 0.015, 0.6);
-          dist += speed * dt;
+          if (speed < MAX_SPEED) speed = Math.min(MAX_SPEED, speed + ACCELERATION * f);
+          const move = speed * S * f;
+          dist += move;
 
-          p.vy += GRAV * dt;
-          p.y = Math.min(p.y + p.vy * dt, GROUND - SIZE);
-          if (p.y >= GROUND - SIZE) p.vy = 0;
-
-          for (const o of obstacles) o.x -= speed * dt;
-          obstacles = obstacles.filter((o) => o.x + o.w > -10);
-          nextGap -= speed * dt;
-          if (nextGap <= 0) {
-            const extra = spawn();
-            // 장애물 간격을 시간으로 정함 (0.65~1.3초). 점프 한 번(약 0.66초)보다는 길게 유지
-            nextGap = speed * (650 + Math.random() * 650) + extra;
+          // 점프
+          if (p.jumping) {
+            p.y += p.vy * f;
+            p.vy += GRAVITY * (p.drop ? 3 : 1) * f;
+            const rise = GROUND - SIZE - p.y;
+            if (rise > MIN_RISE) p.reachedMin = true;
+            if (rise > MAX_RISE || (p.released && p.reachedMin)) endJump();
+            if (p.y >= GROUND - SIZE) {
+              p.y = GROUND - SIZE;
+              p.vy = 0;
+              p.jumping = false;
+              p.drop = false;
+            }
           }
 
-          const score = Math.floor(dist / 10);
-          scoreEl.textContent = String(score);
+          for (const o of obstacles) o.x -= move;
+          obstacles = obstacles.filter((o) => o.x + o.w > -10);
+          if (elapsed > CLEAR_TIME) {
+            const lastO = obstacles[obstacles.length - 1];
+            if (!lastO || lastO.x + lastO.w + lastO.gap < W) spawn();
+          }
+
+          // 점수: 공룡 게임처럼 거리 × 0.025, 100점마다 반짝
+          const score = Math.floor((dist / S) * 0.025);
+          scoreEl.textContent = String(score).padStart(5, "0");
+          if (score >= nextFlash) {
+            nextFlash += 100;
+            scoreEl.classList.remove("flash");
+            void scoreEl.offsetWidth;
+            scoreEl.classList.add("flash");
+          }
           draw();
 
           if (hit()) {
@@ -754,19 +1052,33 @@ const intro = USES.intro.map((p) => {
 
       const onKey = (e: KeyboardEvent) => {
         if (e.key === "Escape") return close();
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          dropNow(true);
+          return;
+        }
         if (e.key === " " || e.key === "ArrowUp") {
+          if (e.repeat) {
+            e.preventDefault();
+            return;
+          }
           e.preventDefault();
           if (phase === "play") jump();
           // 부딪힌 직후 점프 키를 계속 누르다 바로 재시작되지 않게 잠깐 대기
           else if (phase === "menu" || performance.now() - overAt > 700) play();
         }
       };
+      const onKeyUp = (e: KeyboardEvent) => {
+        if (e.key === " " || e.key === "ArrowUp") release();
+        if (e.key === "ArrowDown") dropNow(false);
+      };
       window.addEventListener("keydown", onKey);
+      window.addEventListener("keyup", onKeyUp);
 
       // 시작 화면
       box.innerHTML =
         head(`최고 ${getBest()}`) +
-        `<p class="egg-game-msg">장애물을 뛰어넘으며 멀리 달려 보세요.<br />스페이스바, ↑ 키, 또는 화면을 눌러 점프해요. 달리는 캐릭터는 매번 바뀌어요.</p>` +
+        `<p class="egg-game-msg">장애물을 뛰어넘으며 멀리 달려 보세요.<br />스페이스바, ↑ 키, 또는 화면을 눌러 점프해요. 짧게 누르면 낮게, 길게 누르면 높게 뛰고, ↓ 키로 빨리 내려와요. 달리는 캐릭터는 매번 바뀌어요.</p>` +
         introHtml +
         `<div class="egg-game-actions"><button type="button" data-go>시작</button><button type="button" data-done>닫기</button></div>`;
       bindClose();

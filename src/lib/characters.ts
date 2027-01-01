@@ -7,6 +7,9 @@
     2. 새 이름으로 올리고 아래 목록(CHARACTERS)을 고치면 됩니다.
   캐릭터를 쓰는 곳: 빈 목록 화면(EmptyState), 404, 반응 버튼(Reactions), 이스터에그(EasterEggs).
   쓰는 곳마다 어떤 표정을 쓰는지는 아래 USES 에 모여 있습니다.
+  line: 푸터 5번 이스터에그 말풍선 대사
+  fx: 그때 캐릭터 움직임 (EasterEggs.astro 의 .fx-이름 애니메이션)
+  bits: 주변에 떠오르는 장식 (notes 음표, hearts 하트, zzz, sparkles 반짝이, question ?, exclaim !, confetti 색종이, 빈칸 = 없음)
 */
 
 export const CHARACTERS = [
@@ -15,12 +18,12 @@ export const CHARACTERS = [
     name: "노리",
     team: "문화국",
     moods: [
-      { key: "excited", label: "신남", line: "오늘 행사 있는 날이지?!" },
-      { key: "wink", label: "윙크", line: "다음 행사에서 만나요~" },
-      { key: "sing", label: "노래", line: "랄랄라, 오늘 기분 최고!" },
-      { key: "surprised", label: "깜짝", line: "헉, 여기 숨어 있는 거 어떻게 알았어?" },
-      { key: "love", label: "반함", line: "이 사이트 너무 좋아..." },
-      { key: "sleep", label: "쿨쿨", line: "행사 준비하다 잠들었어요... 쿨쿨" },
+      { key: "excited", label: "신남", line: "오늘 행사 있는 날이지?!", fx: "hop", bits: "" },
+      { key: "wink", label: "윙크", line: "다음 행사에서 만나요~", fx: "tilt", bits: "" },
+      { key: "sing", label: "노래", line: "랄랄라, 오늘 기분 최고!", fx: "sway", bits: "notes" },
+      { key: "surprised", label: "깜짝", line: "헉, 여기 숨어 있는 거 어떻게 알았어?", fx: "jolt", bits: "exclaim" },
+      { key: "love", label: "반함", line: "이 사이트 너무 좋아...", fx: "beat", bits: "hearts" },
+      { key: "sleep", label: "쿨쿨", line: "행사 준비하다 잠들었어요... 쿨쿨", fx: "breathe", bits: "zzz" },
     ],
   },
   {
@@ -28,12 +31,12 @@ export const CHARACTERS = [
     name: "나누",
     team: "복지국",
     moods: [
-      { key: "yum", label: "냠냠", line: "냠냠, 간식 나눔 날이 제일 좋아" },
-      { key: "share", label: "나눔", line: "이거 하나 가져가세요!" },
-      { key: "wink", label: "윙크", line: "복지국은 늘 여기 있어요~" },
-      { key: "squish", label: "말랑", line: "말랑말랑, 한번 눌러 보세요" },
-      { key: "teary", label: "울먹", line: "간식이 벌써 다 떨어졌어요..." },
-      { key: "sleep", label: "쿨쿨", line: "배불러서 졸려요... 쿨쿨" },
+      { key: "yum", label: "냠냠", line: "냠냠, 간식 나눔 날이 제일 좋아", fx: "chew", bits: "" },
+      { key: "share", label: "나눔", line: "이거 하나 가져가세요!", fx: "offer", bits: "hearts" },
+      { key: "wink", label: "윙크", line: "복지국은 늘 여기 있어요~", fx: "tilt", bits: "" },
+      { key: "squish", label: "말랑", line: "말랑말랑, 한번 눌러 보세요", fx: "squish", bits: "" },
+      { key: "teary", label: "울먹", line: "간식이 벌써 다 떨어졌어요...", fx: "tremble", bits: "" },
+      { key: "sleep", label: "쿨쿨", line: "배불러서 졸려요... 쿨쿨", fx: "breathe", bits: "zzz" },
     ],
   },
   {
@@ -41,12 +44,12 @@ export const CHARACTERS = [
     name: "탐이",
     team: "학술국",
     moods: [
-      { key: "focus", label: "집중", line: "지금 코드 돌리는 중이에요. 쉿!" },
-      { key: "eureka", label: "깨달음", line: "아하, p-value가 이런 뜻이었구나!" },
-      { key: "curious", label: "갸우뚱", line: "이 오류는 왜 나는 걸까...?" },
-      { key: "allnighter", label: "밤샘", line: "시험 기간엔 원래 밤새는 거 맞죠...?" },
-      { key: "pass", label: "합격", line: "과제 통과! 오늘은 일찍 잘래요" },
-      { key: "wink", label: "윙크", line: "다음 글은 탐이가 준비할게요" },
+      { key: "focus", label: "집중", line: "지금 코드 돌리는 중이에요. 쉿!", fx: "nod", bits: "" },
+      { key: "eureka", label: "깨달음", line: "아하, p-value가 이런 뜻이었구나!", fx: "pop", bits: "sparkles" },
+      { key: "curious", label: "갸우뚱", line: "이 오류는 왜 나는 걸까...?", fx: "tiltq", bits: "question" },
+      { key: "allnighter", label: "밤샘", line: "시험 기간엔 원래 밤새는 거 맞죠...?", fx: "droop", bits: "" },
+      { key: "pass", label: "합격", line: "과제 통과! 오늘은 일찍 잘래요", fx: "hop", bits: "confetti" },
+      { key: "wink", label: "윙크", line: "다음 글은 탐이가 준비할게요", fx: "tilt", bits: "" },
     ],
   },
   {
@@ -54,12 +57,12 @@ export const CHARACTERS = [
     name: "알리",
     team: "전체공지",
     moods: [
-      { key: "shout", label: "외침", line: "새 소식 나왔어요! NEWS 확인!" },
-      { key: "shine", label: "반짝", line: "반짝, 좋은 아이디어가 떠올랐어요" },
-      { key: "surprised", label: "깜짝", line: "헉, 이걸 찾아냈어요?" },
-      { key: "wink", label: "윙크", line: "학생회 인스타도 팔로우해 주세요~" },
-      { key: "off", label: "꺼짐", line: "전구 충전 중... 잠시만요" },
-      { key: "please", label: "부탁", line: "설문 참여 꼭 부탁드려요!" },
+      { key: "shout", label: "외침", line: "새 소식 나왔어요! NEWS 확인!", fx: "shake", bits: "" },
+      { key: "shine", label: "반짝", line: "반짝, 좋은 아이디어가 떠올랐어요", fx: "glow", bits: "sparkles" },
+      { key: "surprised", label: "깜짝", line: "헉, 이걸 찾아냈어요?", fx: "jolt", bits: "exclaim" },
+      { key: "wink", label: "윙크", line: "학생회 인스타도 팔로우해 주세요~", fx: "tilt", bits: "" },
+      { key: "off", label: "꺼짐", line: "전구 충전 중... 잠시만요", fx: "flicker", bits: "" },
+      { key: "please", label: "부탁", line: "설문 참여 꼭 부탁드려요!", fx: "bow", bits: "" },
     ],
   },
 ] as const;
@@ -75,6 +78,8 @@ export const ALL_MOODS = CHARACTERS.flatMap((c) =>
     name: c.name,
     label: m.label,
     line: m.line,
+    fx: m.fx,
+    bits: m.bits,
   })),
 );
 

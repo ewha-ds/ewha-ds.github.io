@@ -64,7 +64,7 @@ src/content/news/{urlKey}.md   → /news/{urlKey}/   (목록: /news)
 - 캐릭터 이미지 `public/images/characters/{캐릭터}-{표정}.png` (제5대 DA:ON 캐릭터 4종 × 표정 6개). 목록과 쓰는 곳은 `src/lib/characters.ts` 한 곳.
 - 빈 목록 화면 `src/components/EmptyState.astro` (카테고리에 글이 없을 때, 미리보기 목록), 404 페이지 캐릭터.
 - 반응 버튼 `src/components/Reactions.astro`: 글·소식 본문 아래. 숫자 저장은 Cloudflare Worker (`workers/reactions/`, 설치법은 그 폴더 README). `src/lib/reactions.ts`의 주소가 비어 있으면 버튼이 보이지 않습니다.
-- 이스터에그 `src/components/EasterEggs.astro` (Footer에 포함): 하단 푸터 아무 곳이나 5번 누르기(표정별 대사는 characters.ts 의 line), 키보드로 daon 입력 후 엔터(캐릭터 행진, 할 때마다), 상단 EWHA DS 로고 길게 누르기(미니게임 다온 런), 개발자 도구 콘솔 인사.
+- 이스터에그 `src/components/EasterEggs.astro` (Footer에 포함): 하단 푸터 아무 곳이나 5번 누르기(표정별 대사 line, 움직임 fx, 장식 bits 는 characters.ts), 키보드로 daon 입력 후 엔터(캐릭터 행진, 할 때마다), 상단 EWHA DS 로고 길게 누르기(미니게임 다온 런), 개발자 도구 콘솔 인사.
 - 학생회가 바뀌어 캐릭터를 바꾸면 이미지 파일과 `characters.ts`만 고치면 됩니다. 반응 key는 바꾸지 않습니다.
 
 ## 조회수 (GoatCounter)
