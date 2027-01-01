@@ -5,13 +5,17 @@ import { councilEmailDisplay } from "../lib/council";
 /*
   이스터에그 (평소 화면에는 아무것도 보이지 않음). Footer에 들어 있어 Footer가 있는 모든 페이지에서 동작합니다.
   1. 하단 "EST. 2026"을 빠르게 5번 누르기 → 24가지 표정 중 하나가 오른쪽 아래에서 튀어나옴
-  2. 키보드로 daon 입력 → 네 캐릭터가 화면 아래를 가로질러 지나감
+  2. 키보드로 daon 입력 후 엔터 → 네 캐릭터가 화면 아래를 가로질러 지나감 (할 때마다 표정이 무작위, 여러 번 하면 여러 줄)
   3. 상단 EWHA DS 로고 길게 누르기 (0.7초) → 달리기 미니게임 "다온 런" (점프로 장애물 피하기), 끝나면 점수와 캐릭터 소개
   4. 개발자 도구 콘솔 → 탐이 인사와 글쓰기 안내 (학생회 메일)
   캐릭터 목록은 src/lib/characters.ts
 */
 const moods = ALL_MOODS;
-const parade = USES.parade.map((p) => characterSrc(p.character, p.mood));
+// 행진: 캐릭터마다 표정 목록 (매번 무작위로 하나씩)
+const parade = USES.parade.map((p) => {
+  const c = CHARACTERS.find((x) => x.key === p.character)!;
+  return c.moods.map((m) => characterSrc(c.key, m.key));
+});
 // 게임 결과 화면의 캐릭터 소개 (캐릭터마다 첫 번째 표정)
 const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characterSrc(c.key, c.moods[0].key) }));
 ---
@@ -316,7 +320,7 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
   if (root) {
     type Mood = { src: string; name: string; label: string };
     const moods: Mood[] = JSON.parse(root.dataset.moods || "[]");
-    const parade: string[] = JSON.parse(root.dataset.parade || "[]");
+    const parade: string[][] = JSON.parse(root.dataset.parade || "[]");
 
     // 1. EST. 2026 다섯 번 누르기
     const est = document.querySelector<HTMLElement>("[data-egg-est]");
@@ -365,20 +369,22 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
       }
     });
 
-    // 2. 키보드로 daon 입력 → 행진
+    // 2. 키보드로 daon 입력 후 엔터 → 행진 (할 때마다)
     let typed = "";
-    let walking = false;
+    let walkers = 0;
 
     const paradeNow = () => {
-      if (walking || parade.length === 0) return;
-      walking = true;
+      if (walkers >= 4 || parade.length === 0) return; // 한 번에 최대 4줄
+      walkers++;
 
       const el = document.createElement("div");
       el.className = "egg-parade";
       el.setAttribute("aria-hidden", "true");
-      for (const src of parade) {
+      // 여러 줄이 겹치지 않게 높이를 조금씩 다르게
+      el.style.bottom = `${8 + (walkers - 1) * 56}px`;
+      for (const srcs of parade) {
         const img = new Image();
-        img.src = src;
+        img.src = srcs[Math.floor(Math.random() * srcs.length)];
         img.alt = "";
         el.append(img);
       }
@@ -386,19 +392,20 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
       el.addEventListener("animationend", (ev) => {
         if (ev.target !== el) return;
         el.remove();
-        walking = false;
+        walkers--;
       });
     };
 
     window.addEventListener("keydown", (e) => {
       const t = e.target as HTMLElement | null;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.key === "Enter") {
+        if (typed === "daon") paradeNow();
+        typed = "";
+        return;
+      }
       if (e.key.length !== 1) return;
       typed = (typed + e.key.toLowerCase()).slice(-4);
-      if (typed === "daon") {
-        typed = "";
-        paradeNow();
-      }
     });
 
     // 3. 로고 길게 누르기 → 미니게임 "다온 런"
@@ -504,7 +511,7 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
         let obstacles: { x: number; w: number; h: number; text: string; fly: boolean }[] = [];
         let speed = 0.34;
         let dist = 0;
-        let nextGap = 500;
+        let nextGap = 300; // 첫 장애물까지 거리
         let last = 0;
         let t0 = 0;
 
@@ -593,7 +600,8 @@ const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characte
           nextGap -= speed * dt;
           if (nextGap <= 0) {
             spawn();
-            nextGap = 230 + Math.random() * 260 + speed * 300;
+            // 장애물 간격을 시간으로 정함 (0.75~1.5초). 빨라져도 점프 한 번 거리보다 넓게 유지
+            nextGap = speed * (750 + Math.random() * 750);
           }
 
           const score = Math.floor(dist / 10);
