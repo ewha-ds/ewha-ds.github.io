@@ -1,7 +1,7 @@
 ---
 /*
   카드뉴스 슬라이드. 인스타그램처럼 옆으로 넘겨 봅니다.
-  - 휴대폰: 손가락으로 밀기 / 컴퓨터: 좌우 버튼, 키보드 ← →, 트랙패드
+  - 휴대폰: 손가락으로 밀기 / 컴퓨터: 아래 막대의 좌우 버튼, 키보드 ← →, 트랙패드
   - 스크립트가 없어도 가로 스크롤로 모든 장을 볼 수 있습니다.
   - 장마다 크기가 다르면 가장 큰 장에 높이가 맞춰지고 나머지는 가운데 정렬됩니다.
 */
@@ -40,18 +40,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     }
   </div>
 
-  {
-    total > 1 && (
-      <>
-        <button class="cc-nav cc-prev" type="button" aria-label="이전 장" hidden>
-          ←
-        </button>
-        <button class="cc-nav cc-next" type="button" aria-label="다음 장">
-          →
-        </button>
-      </>
-    )
-  }
   </div>
 
   {
@@ -63,8 +51,16 @@ const pad = (n: number) => String(n).padStart(2, "0");
               <span class:list={["cc-dot", { active: i === 0 }]} />
             ))}
           </div>
-          <div class="cc-count">
-            <strong class="cc-current">{pad(1)}</strong> / {pad(total)}
+          <div class="cc-controls">
+            <button class="cc-nav cc-prev" type="button" aria-label="이전 장" disabled>
+              ←
+            </button>
+            <div class="cc-count">
+              <strong class="cc-current">{pad(1)}</strong> / {pad(total)}
+            </div>
+            <button class="cc-nav cc-next" type="button" aria-label="다음 장">
+              →
+            </button>
           </div>
         </div>
       </>
@@ -123,46 +119,42 @@ const pad = (n: number) => String(n).padStart(2, "0");
     -webkit-user-drag: none;
   }
 
-  .cc-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+  /* 좌우 버튼은 카드 아래 막대에 두어 그림을 가리지 않게 */
+  .cc-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
 
-    width: 44px;
-    height: 44px;
+  .cc-nav {
+    width: 34px;
+    height: 34px;
 
     display: grid;
     place-items: center;
 
     border: 1px solid var(--line);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.92);
+    background: transparent;
     color: var(--text);
 
     font: inherit;
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 700;
 
     cursor: pointer;
     transition: 160ms ease;
   }
 
-  .cc-nav:hover {
+  .cc-nav:hover:not(:disabled) {
     background: var(--green);
     border-color: var(--green);
     color: #fff;
   }
 
-  .cc-nav[hidden] {
-    display: none;
-  }
-
-  .cc-prev {
-    left: 14px;
-  }
-
-  .cc-next {
-    right: 14px;
+  .cc-nav:disabled {
+    opacity: 0.3;
+    cursor: default;
   }
 
   .cc-bar {
@@ -210,21 +202,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
       max-width: 100%;
       margin-bottom: 36px;
     }
-
-    /* 휴대폰에서는 밀어서 넘기므로 버튼을 작게 */
-    .cc-nav {
-      width: 36px;
-      height: 36px;
-      font-size: 15px;
-    }
-
-    .cc-prev {
-      left: 8px;
-    }
-
-    .cc-next {
-      right: 8px;
-    }
   }
 </style>
 
@@ -243,8 +220,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
     const update = () => {
       index = Math.round(track.scrollLeft / track.clientWidth);
       index = Math.max(0, Math.min(slides.length - 1, index));
-      if (prev) prev.hidden = index === 0;
-      if (next) next.hidden = index === slides.length - 1;
+      if (prev) prev.disabled = index === 0;
+      if (next) next.disabled = index === slides.length - 1;
       dots.forEach((d, i) => d.classList.toggle("active", i === index));
       if (current) current.textContent = String(index + 1).padStart(2, "0");
     };

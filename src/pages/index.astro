@@ -19,6 +19,29 @@ const posts = (await getCollection("posts"))
 
 const featured = posts[0];
 
+// 최근 글 목록: 글(FEATURED 포함)과 NEWS를 합쳐 최신순 6개
+const recent = [
+  ...posts.map((p) => ({
+    href: `/posts/${p.id}/`,
+    label: p.data.category,
+    title: p.data.title,
+    by: p.data.author,
+    date: p.data.date,
+  })),
+  ...(await getCollection("news")).filter(isPublished).map((n) => ({
+    href: `/news/${n.id}/`,
+    label: "NEWS",
+    title: n.data.title,
+    by: n.data.author?.trim() || "",
+    date: n.data.date,
+  })),
+]
+  .sort((a, b) => b.date.getTime() - a.date.getTime())
+  .slice(0, 6);
+
+const recentDate = (d: Date) =>
+  d.toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" }).toUpperCase();
+
 // visual을 지정하지 않은 글은 카테고리 공통 도식으로 대체 (TECH는 기본 EWHA DS 화면)
 const categoryVisual: Record<string, string | undefined> = {
   RESEARCH: "research",
@@ -267,6 +290,56 @@ const formattedDate = featured
 
         font-size: 21px;
         line-height: 1.5;
+      }
+
+      /* =========================
+         RECENT (최근 글 목록)
+      ========================= */
+
+      .recent-list {
+        border-top: 1px solid var(--line);
+      }
+
+      .recent-row {
+        display: grid;
+        grid-template-columns: 140px 110px 1fr auto;
+        align-items: baseline;
+        gap: 24px;
+
+        padding: 20px 12px;
+
+        border-bottom: 1px solid var(--line);
+
+        transition: background 160ms ease;
+      }
+
+      .recent-row:hover {
+        background: var(--green-light);
+      }
+
+      .recent-date,
+      .recent-by {
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+      }
+
+      .recent-label {
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+
+      .recent-title {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+
+      .recent-row:hover .recent-title {
+        color: var(--green);
       }
 
       /* =========================
@@ -530,6 +603,24 @@ const formattedDate = featured
       /* =========================
          MOBILE
       ========================= */
+
+      @media (max-width: 900px) {
+        .recent-row {
+          grid-template-columns: auto 1fr;
+          gap: 6px 14px;
+          padding: 16px 4px;
+        }
+
+        .recent-title {
+          grid-column: 1 / -1;
+          font-size: 16px;
+          line-height: 1.4;
+        }
+
+        .recent-by {
+          display: none;
+        }
+      }
 
       @media (max-width: 900px) {
         .page {
@@ -802,6 +893,25 @@ const formattedDate = featured
               />
             </section>
           </a>
+        )
+      }
+
+      {
+        recent.length > 0 && (
+          <>
+            <div class="section-label">RECENT POSTS</div>
+
+            <div class="recent-list">
+              {recent.map((r) => (
+                <a class="recent-row" href={r.href}>
+                  <span class="recent-date">{recentDate(r.date)}</span>
+                  <span class="recent-label">{r.label}</span>
+                  <span class="recent-title">{r.title}</span>
+                  <span class="recent-by">{r.by}</span>
+                </a>
+              ))}
+            </div>
+          </>
         )
       }
 
