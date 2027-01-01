@@ -1,16 +1,19 @@
 ---
-import { ALL_MOODS, USES, characterSrc } from "../lib/characters";
+import { ALL_MOODS, CHARACTERS, USES, characterSrc } from "../lib/characters";
 import { councilEmailDisplay } from "../lib/council";
 
 /*
   이스터에그 (평소 화면에는 아무것도 보이지 않음). Footer에 들어 있어 Footer가 있는 모든 페이지에서 동작합니다.
   1. 하단 "EST. 2026"을 빠르게 5번 누르기 → 24가지 표정 중 하나가 오른쪽 아래에서 튀어나옴
-  2. 코나미 코드 (↑↑↓↓←→←→BA) → 네 캐릭터가 화면 아래를 가로질러 지나감
-  3. 개발자 도구 콘솔 → 탐이 인사
+  2. 키보드로 daon 입력 → 네 캐릭터가 화면 아래를 가로질러 지나감
+  3. 상단 EWHA DS 로고 길게 누르기 (0.7초) → 달리기 미니게임 "다온 런" (점프로 장애물 피하기), 끝나면 점수와 캐릭터 소개
+  4. 개발자 도구 콘솔 → 탐이 인사
   캐릭터 목록은 src/lib/characters.ts
 */
 const moods = ALL_MOODS;
 const parade = USES.parade.map((p) => characterSrc(p.character, p.mood));
+// 게임 결과 화면의 캐릭터 소개 (캐릭터마다 첫 번째 표정)
+const intro = CHARACTERS.map((c) => ({ name: c.name, team: c.team, src: characterSrc(c.key, c.moods[0].key) }));
 ---
 
 <div
@@ -18,6 +21,7 @@ const parade = USES.parade.map((p) => characterSrc(p.character, p.mood));
   hidden
   data-moods={JSON.stringify(moods)}
   data-parade={JSON.stringify(parade)}
+  data-intro={JSON.stringify(intro)}
   data-email={councilEmailDisplay}
 >
 </div>
@@ -117,6 +121,165 @@ const parade = USES.parade.map((p) => characterSrc(p.character, p.mood));
     }
   }
 
+  /* ===== 미니게임: 다온 런 (달리기, 점프로 장애물 피하기) ===== */
+  .egg-game {
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    box-sizing: border-box;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+
+    background: rgba(23, 26, 25, 0.55);
+
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .egg-game-box {
+    box-sizing: border-box;
+    width: min(648px, 100%);
+
+    padding: 24px;
+
+    border-radius: 20px;
+    background: #fafbf9;
+    color: #171a19;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  }
+
+  .egg-game-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 16px;
+  }
+
+  .egg-game-title {
+    color: #00664f;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+  }
+
+  .egg-game-stat {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .egg-game-close {
+    width: 32px;
+    height: 32px;
+
+    border: 1px solid #dce4e1;
+    border-radius: 999px;
+    background: #fff;
+    color: #171a19;
+
+    font: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+  }
+
+  .egg-canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 1;
+
+    border: 1px solid #dce4e1;
+    border-radius: 14px;
+    background: #fff;
+
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+
+  .egg-game-msg {
+    margin: 12px 0 18px;
+
+    color: #707674;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .egg-game-score {
+    margin: 8px 0 4px;
+
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-align: center;
+  }
+
+  .egg-intro {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+
+    margin: 18px 0;
+  }
+
+  .egg-intro div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .egg-intro img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+
+  .egg-intro small {
+    color: #707674;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .egg-game-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .egg-game-actions button {
+    flex: 1;
+
+    padding: 12px;
+
+    border: 1px solid #00664f;
+    background: #00664f;
+    color: #fff;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+  }
+
+  .egg-game-actions button + button {
+    background: #fff;
+    color: #00664f;
+  }
+
+  [data-egg-logo] {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .egg-pop {
       transition: none;
@@ -201,16 +364,11 @@ const parade = USES.parade.map((p) => characterSrc(p.character, p.mood));
       }
     });
 
-    // 2. 코나미 코드
-    const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
-    let pos = 0;
+    // 2. 키보드로 daon 입력 → 행진
+    let typed = "";
     let walking = false;
 
-    window.addEventListener("keydown", (e) => {
-      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-      pos = key === code[pos] ? pos + 1 : key === code[0] ? 1 : 0;
-      if (pos < code.length) return;
-      pos = 0;
+    const paradeNow = () => {
       if (walking || parade.length === 0) return;
       walking = true;
 
@@ -229,9 +387,289 @@ const parade = USES.parade.map((p) => characterSrc(p.character, p.mood));
         el.remove();
         walking = false;
       });
+    };
+
+    window.addEventListener("keydown", (e) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.key.length !== 1) return;
+      typed = (typed + e.key.toLowerCase()).slice(-4);
+      if (typed === "daon") {
+        typed = "";
+        paradeNow();
+      }
     });
 
-    // 3. 콘솔 인사
+    // 3. 로고 길게 누르기 → 미니게임 "다온 런"
+    type Intro = { name: string; team: string; src: string };
+    const intro: Intro[] = JSON.parse(root.dataset.intro || "[]");
+    const logo = document.querySelector<HTMLElement>("[data-egg-logo]");
+    let holdTimer = 0;
+    let held = false;
+
+    const BEST_KEY = "ewhads-run-best";
+    const getBest = () => {
+      try {
+        return Number(localStorage.getItem(BEST_KEY)) || 0;
+      } catch {
+        return 0;
+      }
+    };
+    const setBest = (n: number) => {
+      try {
+        localStorage.setItem(BEST_KEY, String(n));
+      } catch {}
+    };
+
+    const openGame = () => {
+      if (document.querySelector(".egg-game")) return;
+
+      const overlay = document.createElement("div");
+      overlay.className = "egg-game";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-label", "다온 런 미니게임");
+      const box = document.createElement("div");
+      box.className = "egg-game-box";
+      overlay.append(box);
+      document.body.append(overlay);
+
+      let raf = 0;
+      let running = false;
+      const stop = () => {
+        running = false;
+        cancelAnimationFrame(raf);
+      };
+      const close = () => {
+        stop();
+        overlay.remove();
+        window.removeEventListener("keydown", onKey);
+      };
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) close();
+      });
+
+      const introHtml = `<div class="egg-intro">${intro.map((c) => `<div><img src="${c.src}" alt="" />${c.name}<small>${c.team}</small></div>`).join("")}</div>`;
+      const head = (right: string) => `
+        <div class="egg-game-head">
+          <span class="egg-game-title">DA:ON RUN</span>
+          <span class="egg-game-stat">${right}</span>
+          <button class="egg-game-close" type="button" aria-label="닫기">✕</button>
+        </div>`;
+      const bindClose = () => box.querySelector(".egg-game-close")?.addEventListener("click", close);
+
+      // 장애물: 데이터사이언스 학생이 피하고 싶은 것들
+      const WORDS = ["BUG", "NaN", "404", "p > 0.05", "OOM", "DEADLINE", "NULL", "OVERFIT"];
+
+      let jump = () => {};
+      let phase: "menu" | "play" | "over" = "menu";
+
+      const play = () => {
+        stop();
+        phase = "play";
+        const runner = moods[Math.floor(Math.random() * moods.length)];
+
+        box.innerHTML =
+          head(`<span data-score>0</span> · 최고 ${getBest()}`) +
+          `<canvas class="egg-canvas" aria-label="게임 화면"></canvas>` +
+          `<p class="egg-game-msg">오늘의 러너 ${runner.name} : ${runner.label} · 스페이스바나 화면을 눌러 점프</p>`;
+        bindClose();
+
+        const canvas = box.querySelector<HTMLCanvasElement>(".egg-canvas")!;
+        const scoreEl = box.querySelector<HTMLElement>("[data-score]")!;
+        const W = 600;
+        const H = 200;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        const ctx = canvas.getContext("2d")!;
+        ctx.scale(dpr, dpr);
+
+        const img = new Image();
+        img.src = runner.src;
+
+        const GROUND = H - 28;
+        const SIZE = 56;
+        const p = { x: 48, y: GROUND - SIZE, vy: 0 };
+        const GRAV = 0.0026;
+        const JUMP = -0.86;
+        let obstacles: { x: number; w: number; h: number; text: string; fly: boolean }[] = [];
+        let speed = 0.32;
+        let dist = 0;
+        let nextGap = 500;
+        let last = 0;
+        let t0 = 0;
+
+        jump = () => {
+          if (phase !== "play") return;
+          if (p.y >= GROUND - SIZE - 0.5) p.vy = JUMP;
+        };
+        canvas.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          jump();
+        });
+
+        ctx.font = "800 12px Pretendard, -apple-system, sans-serif";
+
+        const spawn = () => {
+          const text = WORDS[Math.floor(Math.random() * WORDS.length)];
+          const w = Math.max(34, ctx.measureText(text).width + 20);
+          const fly = dist > 1500 && Math.random() < 0.25;
+          obstacles.push({ x: W + 10, w, h: fly ? 24 : 26 + Math.random() * 14, text, fly });
+        };
+
+        const draw = () => {
+          ctx.clearRect(0, 0, W, H);
+          // 격자 (사이트 도식과 같은 느낌)
+          ctx.strokeStyle = "rgba(0,102,79,0.07)";
+          ctx.lineWidth = 1;
+          const off = (dist * 0.5) % 40;
+          for (let x = -off; x < W; x += 40) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, GROUND);
+            ctx.stroke();
+          }
+          // 땅
+          ctx.strokeStyle = "#00664f";
+          ctx.beginPath();
+          ctx.moveTo(0, GROUND + 0.5);
+          ctx.lineTo(W, GROUND + 0.5);
+          ctx.stroke();
+          // 장애물
+          for (const o of obstacles) {
+            const y = o.fly ? GROUND - SIZE - 22 : GROUND - o.h;
+            ctx.fillStyle = "#00664f";
+            ctx.beginPath();
+            ctx.roundRect(o.x, y, o.w, o.h, 6);
+            ctx.fill();
+            ctx.fillStyle = "#fff";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(o.text, o.x + o.w / 2, y + o.h / 2 + 1);
+          }
+          // 러너 (달릴 때 살짝 흔들림)
+          const bob = p.y >= GROUND - SIZE - 0.5 ? Math.sin(dist / 18) * 2 : 0;
+          if (img.complete) ctx.drawImage(img, p.x, p.y + bob, SIZE, SIZE);
+        };
+
+        const hit = () =>
+          obstacles.some((o) => {
+            const oy = o.fly ? GROUND - SIZE - 22 : GROUND - o.h;
+            const px = p.x + 10, py = p.y + 8, pw = SIZE - 20, ph = SIZE - 12;
+            return px < o.x + o.w - 3 && px + pw > o.x + 3 && py < oy + o.h - 2 && py + ph > oy + 2;
+          });
+
+        const loop = (now: number) => {
+          if (!running) return;
+          if (!last) {
+            last = now;
+            t0 = now;
+          }
+          const dt = Math.min(now - last, 34);
+          last = now;
+
+          speed = 0.32 + Math.min((now - t0) / 60000, 0.35);
+          dist += speed * dt;
+
+          p.vy += GRAV * dt;
+          p.y = Math.min(p.y + p.vy * dt, GROUND - SIZE);
+          if (p.y >= GROUND - SIZE) p.vy = 0;
+
+          for (const o of obstacles) o.x -= speed * dt;
+          obstacles = obstacles.filter((o) => o.x + o.w > -10);
+          nextGap -= speed * dt;
+          if (nextGap <= 0) {
+            spawn();
+            nextGap = 230 + Math.random() * 260 + speed * 300;
+          }
+
+          const score = Math.floor(dist / 10);
+          scoreEl.textContent = String(score);
+          draw();
+
+          if (hit()) {
+            stop();
+            over(score, runner);
+            return;
+          }
+          raf = requestAnimationFrame(loop);
+        };
+
+        const begin = () => {
+          running = true;
+          raf = requestAnimationFrame(loop);
+        };
+        img.complete ? begin() : (img.onload = img.onerror = begin);
+      };
+
+      let overAt = 0;
+      const over = (score: number, runner: Mood) => {
+        phase = "over";
+        overAt = performance.now();
+        const prev = getBest();
+        const best = Math.max(prev, score);
+        setBest(best);
+        box.innerHTML =
+          head(`최고 ${best}`) +
+          `<div class="egg-game-score">${score}</div>` +
+          `<p class="egg-game-msg">${score > prev ? "새 기록이에요!" : `${runner.name} : ${runner.label}, 다음엔 더 멀리!`}</p>` +
+          introHtml +
+          `<div class="egg-game-actions"><button type="button" data-again>다시 달리기</button><button type="button" data-done>닫기</button></div>`;
+        bindClose();
+        box.querySelector("[data-again]")?.addEventListener("click", play);
+        box.querySelector("[data-done]")?.addEventListener("click", close);
+      };
+
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") return close();
+        if (e.key === " " || e.key === "ArrowUp") {
+          e.preventDefault();
+          if (phase === "play") jump();
+          // 부딪힌 직후 점프 키를 계속 누르다 바로 재시작되지 않게 잠깐 대기
+          else if (phase === "menu" || performance.now() - overAt > 700) play();
+        }
+      };
+      window.addEventListener("keydown", onKey);
+
+      // 시작 화면
+      box.innerHTML =
+        head(`최고 ${getBest()}`) +
+        `<p class="egg-game-msg">장애물을 뛰어넘으며 멀리 달려 보세요.<br />스페이스바, ↑ 키, 또는 화면을 눌러 점프해요. 달리는 캐릭터는 매번 바뀌어요.</p>` +
+        introHtml +
+        `<div class="egg-game-actions"><button type="button" data-go>시작</button><button type="button" data-done>닫기</button></div>`;
+      bindClose();
+      box.querySelector("[data-go]")?.addEventListener("click", play);
+      box.querySelector("[data-done]")?.addEventListener("click", close);
+    };
+
+    if (logo) {
+      const cancel = () => clearTimeout(holdTimer);
+      let touch = false;
+      logo.addEventListener("pointerdown", (e) => {
+        touch = e.pointerType === "touch";
+        held = false;
+        holdTimer = window.setTimeout(() => {
+          held = true;
+          openGame();
+        }, 700);
+      });
+      logo.addEventListener("pointerup", cancel);
+      logo.addEventListener("pointerleave", cancel);
+      logo.addEventListener("pointercancel", cancel);
+      // 길게 눌렀을 때는 홈으로 이동하지 않음
+      logo.addEventListener("click", (e) => {
+        if (held) {
+          e.preventDefault();
+          held = false;
+        }
+      });
+      // 휴대폰에서 길게 누를 때 뜨는 링크 메뉴만 막음 (컴퓨터 우클릭 메뉴는 그대로)
+      logo.addEventListener("contextmenu", (e) => {
+        if (touch || held) e.preventDefault();
+      });
+    }
+
+    // 4. 콘솔 인사
     const email = root.dataset.email;
     console.log(
       "%c 탐이: 개발자 도구까지 열어 보셨군요!",
