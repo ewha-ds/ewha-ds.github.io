@@ -71,6 +71,7 @@ export const characterSrc = (character: string, mood: string) =>
 export const ALL_MOODS = CHARACTERS.flatMap((c) =>
   c.moods.map((m) => ({
     src: characterSrc(c.key, m.key),
+    character: c.key,
     name: c.name,
     label: m.label,
     line: m.line,
